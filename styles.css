@@ -163,19 +163,40 @@ button, input, textarea { font: inherit; }
   .proof-grid { grid-template-columns: 1fr 1fr; }
   .video-grid { grid-template-columns: 1fr; }
 }
-
-@media (max-width: 680px) {
+  .@media (max-width: 680px) {
   .site-header { height: 70px; }
   .brand { width: 120px; }
-  .menu-toggle { display: block; z-index: 22; }
-  .main-nav { display: none; position: absolute; top: 69px; left: 0; right: 0; background: #141711; padding: 22px 6vw 28px; flex-direction: column; align-items: stretch; border-bottom: 1px solid var(--line); }
+  
+  /* Fixed Menu Toggle */
+  .menu-toggle { 
+    display: block; 
+    z-index: 101; 
+    cursor: pointer; 
+    position: relative;
+  }
+  
+  /* Fixed Dropdown Menu */
+  .main-nav { 
+    display: none; 
+    position: absolute; 
+    top: 69px; 
+    left: 0; 
+    right: 0; 
+    background: #141711; 
+    padding: 22px 6vw 28px; 
+    flex-direction: column; 
+    align-items: stretch; 
+    border-bottom: 1px solid var(--line); 
+    z-index: 100; /* This was missing! Stops it from hiding behind page content */
+  }
+  
   .main-nav.open { display: flex; }
   .nav-link { font-size: 14px; padding: 7px 0; }
   .nav-cta { text-align: center; margin-top: 10px; }
   
   .hero { padding-top: 100px; }
   .hero-title { font-size: clamp(54px, 14vw, 82px); margin-top: 30px; }
-  .hero-art { height: 280px; } /* Fixes giant mobile video gap */
+  .hero-art { height: 280px; } 
   .hero-actions { flex-direction: column; align-items: flex-start; }
   
   .intro { padding-block: 80px; grid-template-columns: 1fr; gap: 25px; }
@@ -187,13 +208,12 @@ button, input, textarea { font: inherit; }
   .client-grid { grid-template-columns: 1fr; }
   
   .home-video { padding-block: 80px; }
-  .home-video-frame { height: 250px; } /* Fixes giant mobile video gap */
+  .home-video-frame { height: 250px; } 
   
   .cta-band { align-items: flex-start; flex-direction: column; gap: 30px; margin-bottom: 65px; padding-block: 50px; }
   .site-footer { align-items: flex-start; flex-direction: column; gap: 25px; padding-block: 35px; }
   .footer-right { flex-direction: column; gap: 10px; }
 }
-
 @media (prefers-reduced-motion: reduce) {
   *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
   .anim-fade-up, .anim-scale-in { opacity: 1; transform: none; }
