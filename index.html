@@ -11,24 +11,21 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Ambient Background Elements -->
   <div class="bg-grid"></div>
   <div class="glow-orb orb-top"></div>
   <div class="glow-orb orb-bottom"></div>
 
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="PRIMAL LUX home">
-      <!-- UPDATED LOGO LINK HERE -->
+      <!-- NEW LOGO ADDED HERE -->
       <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796743957/file_000000009b008210a8b362910a2060f0_ucezqp.png" alt="PRIMAL LUX Logo" class="site-logo">
     </a>
     
-    <!-- MENU BUTTON -->
     <button class="menu-toggle" id="mobile-menu-btn" aria-label="Open navigation" aria-expanded="false">
       <span></span>
       <span></span>
     </button>
     
-    <!-- NAVIGATION -->
     <nav class="main-nav" id="main-nav">
       <a href="index.html" class="nav-link active">Home</a>
       <a href="work.html" class="nav-link">Our Work</a>
@@ -42,7 +39,6 @@
   </header>
 
   <main>
-    <!-- HERO SECTION -->
     <section class="hero section-wrap">
       <div class="hero-kicker anim-fade-up delay-1">
         <span class="pulse-dot"></span> INDEPENDENT ECOMMERCE GROWTH AGENCY <span class="hero-index">01 / 07</span>
@@ -73,7 +69,6 @@
       </div>
     </section>
 
-    <!-- TICKER -->
     <section class="ticker">
       <div class="ticker-track">
         <span>ECOMMERCE STRATEGY ✳ CONVERSION DESIGN ✳ TECHNICAL SEO ✳ PRODUCT DISCOVERY ✳ CUSTOMER RETENTION ✳ </span>
@@ -81,7 +76,6 @@
       </div>
     </section>
 
-    <!-- INTRO -->
     <section class="intro section-wrap">
       <div class="eyebrow">WHAT WE BELIEVE</div>
       <div class="intro-content">
@@ -90,7 +84,6 @@
       </div>
     </section>
 
-    <!-- FEATURED STORES -->
     <section class="featured section-wrap">
       <div class="section-heading">
         <div>
@@ -101,7 +94,6 @@
       </div>
       
       <div class="featured-grid expanded-grid">
-        <!-- Added links to the images so they go to the work page -->
         <a href="work.html" class="feature-large">
           <img loading="lazy" src="https://res.cloudinary.com/drldven2x/image/upload/v1796740839/coffee-store_ad32ia.webp" alt="Coffee ecommerce store">
           <div><span>STORE EXPERIENCE / CONCEPT</span><h3>Artisan Coffee</h3></div>
@@ -117,7 +109,6 @@
       </div>
     </section>
 
-    <!-- SEO & TECHNICAL PROOF -->
     <section class="proof-section section-wrap">
       <div class="section-heading">
         <div>
@@ -145,7 +136,6 @@
       </div>
     </section>
 
-    <!-- CLIENT WEBSITES -->
     <section class="client-showcase section-wrap">
       <div class="section-heading">
         <div>
@@ -173,7 +163,6 @@
       </div>
     </section>
 
-    <!-- IN MOTION / VIDEO SHOWCASE -->
     <section class="home-video section-wrap">
       <div class="section-heading">
         <div>
@@ -193,7 +182,6 @@
       </div>
     </section>
 
-    <!-- MANIFESTO -->
     <section class="manifesto">
       <div class="section-wrap manifesto-inner">
         <div class="eyebrow">THE PRIMAL LUX APPROACH</div>
@@ -202,7 +190,6 @@
       </div>
     </section>
 
-    <!-- FINAL CTA -->
     <section class="cta-band section-wrap">
       <div class="cta-inner">
         <div class="eyebrow">HAVE A STORE THAT COULD DO MORE?</div>
@@ -225,27 +212,19 @@
     </div>
   </footer>
   
-  <!-- Script moved inline to guarantee the mobile menu clicks -->
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      // 1. Mobile Menu Toggle Logic
       const menuBtn = document.getElementById("mobile-menu-btn");
       const mainNav = document.getElementById("main-nav");
 
       if (menuBtn && mainNav) {
         menuBtn.addEventListener("click", () => {
+          mainNav.classList.toggle("open");
           const isOpen = mainNav.classList.contains("open");
-          if (isOpen) {
-            mainNav.classList.remove("open");
-            menuBtn.setAttribute("aria-expanded", "false");
-          } else {
-            mainNav.classList.add("open");
-            menuBtn.setAttribute("aria-expanded", "true");
-          }
+          menuBtn.setAttribute("aria-expanded", isOpen);
         });
       }
 
-      // 2. Set dynamic year in footer
       const yearSpan = document.getElementById("year");
       if (yearSpan) {
         yearSpan.textContent = new Date().getFullYear();
@@ -253,4 +232,4 @@
     });
   </script>
 </body>
-            </html>
+</html>
