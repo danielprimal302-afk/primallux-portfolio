@@ -35,14 +35,16 @@
   </header>
 
   <main>
-    <section class="page-hero section-wrap">
+    <!-- Added anim-fade-up so the header text animates in -->
+    <section class="page-hero section-wrap anim-fade-up delay-1">
       <div class="eyebrow">02 / 07 — OUR WORK</div>
       <h1 class="page-title">A closer look at<br><em>what we create.</em></h1>
       <p class="page-lead">Store experiences, creative concepts and ecommerce optimisation work. Each project is presented for its craft and approach — not as a claim of unverified results.</p>
     </section>
 
     <section class="work-section section-wrap">
-      <div class="filter-bar">
+      <!-- Added anim-fade-up for the filter bar -->
+      <div class="filter-bar anim-fade-up delay-2">
         <button class="filter active" data-filter="all">All work</button>
         <button class="filter" data-filter="storefront">Storefront</button>
         <button class="filter" data-filter="client website">Client websites</button>
@@ -51,7 +53,8 @@
         <button class="filter" data-filter="paid media">Paid media</button>
       </div>
 
-      <div class="work-grid" id="work-grid">
+      <!-- Added anim-fade-up for the grid -->
+      <div class="work-grid anim-fade-up delay-3" id="work-grid">
         <!-- Card 1 -->
         <article class="work-card" data-category="technical seo">
           <a class="work-image" href="case-studies.html">
@@ -196,7 +199,7 @@
           <div class="work-meta"><div><h3>Core Web Vitals</h3><p>Technical SEO</p></div><span>Selected work</span></div>
         </article>
 
-        <!-- Store concepts 17–23 (Removed the random-person concepts) -->
+        <!-- Card 17 -->
         <article class="work-card" data-category="concept">
           <a class="work-image" href="case-studies.html">
             <img loading="lazy" src="https://res.cloudinary.com/drldven2x/image/upload/v1796740838/snack-subscription-store_ffql46.webp" alt="Snack subscription store">
@@ -204,6 +207,8 @@
           </a>
           <div class="work-meta"><div><h3>Snack subscription store</h3><p>Concept</p></div><span>Selected work</span></div>
         </article>
+
+        <!-- Card 18 -->
         <article class="work-card" data-category="concept">
           <a class="work-image" href="case-studies.html">
             <img loading="lazy" src="https://res.cloudinary.com/drldven2x/image/upload/v1796740839/fishing-raft-store_yfu45t.webp" alt="Fishing raft store">
@@ -211,6 +216,8 @@
           </a>
           <div class="work-meta"><div><h3>Fishing raft store</h3><p>Concept</p></div><span>Selected work</span></div>
         </article>
+
+        <!-- Card 19 -->
         <article class="work-card" data-category="concept">
           <a class="work-image" href="case-studies.html">
             <img loading="lazy" src="https://res.cloudinary.com/drldven2x/image/upload/v1796740839/coffee-store_ad32ia.webp" alt="Coffee store">
@@ -218,6 +225,8 @@
           </a>
           <div class="work-meta"><div><h3>Coffee store</h3><p>Concept</p></div><span>Selected work</span></div>
         </article>
+
+        <!-- Card 20 -->
         <article class="work-card" data-category="concept">
           <a class="work-image" href="case-studies.html">
             <img loading="lazy" src="https://res.cloudinary.com/drldven2x/image/upload/v1796740842/sleepwear-store_pvppcb.webp" alt="Sleepwear store">
@@ -225,6 +234,8 @@
           </a>
           <div class="work-meta"><div><h3>Sleepwear store</h3><p>Concept</p></div><span>Selected work</span></div>
         </article>
+
+        <!-- Card 21 -->
         <article class="work-card" data-category="concept">
           <a class="work-image" href="case-studies.html">
             <img loading="lazy" src="https://res.cloudinary.com/drldven2x/image/upload/v1796740835/fly-fishing-store_in1yil.webp" alt="Fly fishing store">
@@ -232,6 +243,8 @@
           </a>
           <div class="work-meta"><div><h3>Fly fishing store</h3><p>Concept</p></div><span>Selected work</span></div>
         </article>
+
+        <!-- Card 22 -->
         <article class="work-card" data-category="concept">
           <a class="work-image" href="case-studies.html">
             <img loading="lazy" src="https://res.cloudinary.com/drldven2x/image/upload/v1796740836/luxury-furniture-store_gm3fir.webp" alt="Luxury furniture store">
@@ -239,6 +252,8 @@
           </a>
           <div class="work-meta"><div><h3>Luxury furniture store</h3><p>Concept</p></div><span>Selected work</span></div>
         </article>
+
+        <!-- Card 23 -->
         <article class="work-card" data-category="concept">
           <a class="work-image" href="case-studies.html">
             <img loading="lazy" src="https://res.cloudinary.com/drldven2x/image/upload/v1796740837/home-care-store_ixeopb.webp" alt="Home care store">
@@ -250,7 +265,7 @@
     </section>
 
     <section class="cta-band section-wrap">
-      <div class="cta-inner">
+      <div class="cta-inner anim-fade-up delay-4">
         <div class="eyebrow">YOUR NEXT PROJECT</div>
         <h2>Let's make it<br><em>stand out.</em></h2>
         <a class="button button-lime button-large" href="contact.html">Start a project ↗</a>
@@ -292,11 +307,13 @@
 
       filterButtons.forEach(btn => {
         btn.addEventListener("click", () => {
+          // Toggle active class on buttons
           filterButtons.forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
 
           const filter = btn.getAttribute("data-filter");
 
+          // Show/Hide cards
           workCards.forEach(card => {
             const category = card.getAttribute("data-category");
             if (filter === "all" || category === filter) {
@@ -310,4 +327,4 @@
     });
   </script>
 </body>
-                                                                                                                                    </html>
+      </html>
