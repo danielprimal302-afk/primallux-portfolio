@@ -10,99 +10,33 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   
-  <!-- Page-Specific Styles (No need to touch styles.css) -->
   <style>
-    .services-intro {
-      max-width: 800px;
-      margin-bottom: 60px;
-      color: var(--muted);
-      font-size: 16px;
-      line-height: 1.8;
-    }
-    .filter-section {
-      margin-bottom: 40px;
-    }
-    .filter-label {
-      font-family: Manrope, sans-serif;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: var(--lime);
-      margin-bottom: 15px;
-      display: block;
-      font-weight: 700;
-    }
-    .filter-group {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .filter-btn {
-      background: transparent;
-      border: 1px solid var(--line);
-      color: #b7baaf;
-      padding: 10px 18px;
-      font-size: 12px;
-      cursor: pointer;
-      transition: 0.25s;
-      border-radius: 2px;
-    }
-    .filter-btn.active, .filter-btn:hover {
-      background: var(--lime);
-      border-color: var(--lime);
-      color: #151810;
-      font-weight: 600;
-    }
-    .massive-service-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 20px;
-      padding-bottom: 100px;
-    }
-    .service-item {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      padding: 30px;
-      transition: 0.3s;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .service-item:hover {
-      border-color: var(--lime);
-      transform: translateY(-5px);
-    }
-    .service-item.hidden {
-      display: none;
-    }
-    .service-item h3 {
-      font-family: Manrope, sans-serif;
-      font-size: 18px;
-      margin: 0 0 10px 0;
-      color: var(--ink);
-    }
-    .service-item p {
-      font-size: 13px;
-      color: var(--muted);
-      margin: 0 0 20px 0;
-      line-height: 1.6;
-    }
-    .service-tags {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .tag {
-      font-size: 9px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      padding: 5px 8px;
-      border-radius: 2px;
-      font-weight: 700;
-    }
+    .services-intro { max-width: 800px; margin-bottom: 60px; color: var(--muted); font-size: 16px; line-height: 1.8; }
+    .filter-section { margin-bottom: 30px; }
+    .filter-label { font-family: Manrope, sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--lime); margin-bottom: 15px; display: block; font-weight: 700; }
+    .filter-group { display: flex; gap: 10px; flex-wrap: wrap; }
+    .filter-btn { background: transparent; border: 1px solid var(--line); color: #b7baaf; padding: 10px 18px; font-size: 12px; cursor: pointer; transition: 0.25s; border-radius: 2px; }
+    .filter-btn.active, .filter-btn:hover { background: var(--lime); border-color: var(--lime); color: #151810; font-weight: 600; }
+    
+    .massive-service-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; padding-bottom: 40px; }
+    .service-item { background: var(--panel); border: 1px solid var(--line); padding: 30px; transition: 0.3s; display: flex; flex-direction: column; justify-content: space-between; }
+    .service-item:hover { border-color: var(--lime); transform: translateY(-5px); }
+    .service-item.hidden { display: none; }
+    .service-item h3 { font-family: Manrope, sans-serif; font-size: 16px; margin: 0 0 10px 0; color: var(--ink); }
+    .service-item p { font-size: 12px; color: var(--muted); margin: 0 0 20px 0; line-height: 1.6; }
+    .service-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tag { font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em; padding: 5px 8px; border-radius: 2px; font-weight: 700; }
     .tag-tier-basic { background: rgba(200, 241, 105, 0.1); color: var(--lime); border: 1px solid rgba(200, 241, 105, 0.3); }
     .tag-tier-standard { background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 255, 255, 0.3); }
     .tag-tier-premium { background: rgba(200, 241, 105, 1); color: #151810; border: 1px solid var(--lime); }
+
+    .pagination-controls { display: flex; justify-content: center; align-items: center; gap: 20px; padding-bottom: 100px; flex-wrap: wrap; }
+    .page-btn { background: transparent; border: 1px solid var(--line); color: var(--ink); padding: 12px 24px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.25s; }
+    .page-btn:hover:not(:disabled) { background: var(--lime); color: #151810; border-color: var(--lime); }
+    .page-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+    .pagination-numbers { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; }
+    .page-num { background: transparent; border: 1px solid var(--line); color: var(--ink); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 12px; cursor: pointer; transition: 0.25s; }
+    .page-num.active { background: var(--lime); color: #151810; border-color: var(--lime); }
     
     @media (max-width: 680px) {
       .massive-service-grid { grid-template-columns: 1fr; }
@@ -146,7 +80,6 @@
     </section>
 
     <section class="section-wrap">
-      <!-- FILTER 1: FUNCTION -->
       <div class="filter-section anim-fade-up delay-2">
         <span class="filter-label">Filter by Function</span>
         <div class="filter-group" id="function-filters">
@@ -159,7 +92,6 @@
         </div>
       </div>
 
-      <!-- FILTER 2: TIER -->
       <div class="filter-section anim-fade-up delay-3">
         <span class="filter-label">Filter by Tier / Complexity</span>
         <div class="filter-group" id="tier-filters">
@@ -170,298 +102,87 @@
         </div>
       </div>
 
-      <!-- SERVICES GRID -->
       <div class="massive-service-grid" id="services-grid">
-        
-        <!-- 01 -->
-        <div class="service-item anim-fade-up" data-function="strategy" data-tier="premium">
-          <div>
-            <h3>Ecommerce Growth Audit</h3>
-            <p>Deep-dive diagnostic into your current constraints, customer journey, and commercial bottlenecks.</p>
-          </div>
-          <div class="service-tags"><span class="tag tag-tier-premium">Premium</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Strategy</span></div>
-        </div>
-        
-        <!-- 02 -->
-        <div class="service-item anim-fade-up" data-function="design" data-tier="premium">
-          <div>
-            <h3>Custom Shopify Theme Build</h3>
-            <p>Bespoke, high-performance theme architecture designed from scratch to match your brand.</p>
-          </div>
-          <div class="service-tags"><span class="tag tag-tier-premium">Premium</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Design</span></div>
-        </div>
-
-        <!-- 03 -->
-        <div class="service-item anim-fade-up" data-function="seo" data-tier="standard">
-          <div>
-            <h3>Technical SEO Overhaul</h3>
-            <p>Fixing crawl errors, broken links, canonical tags, and schema markup across the entire site.</p>
-          </div>
-          <div class="service-tags"><span class="tag tag-tier-standard">Standard</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">SEO</span></div>
-        </div>
-
-        <!-- 04 -->
-        <div class="service-item anim-fade-up" data-function="marketing" data-tier="basic">
-          <div>
-            <h3>Meta Ads Setup</h3>
-            <p>Facebook and Instagram pixel installation, conversion API setup, and initial campaign structure.</p>
-          </div>
-          <div class="service-tags"><span class="tag tag-tier-basic">Basic</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Marketing</span></div>
-        </div>
-
-        <!-- 05 -->
-        <div class="service-item anim-fade-up" data-function="development" data-tier="standard">
-          <div>
-            <h3>App & Integration Setup</h3>
-            <p>Connecting your store to ERPs, CRMs, inventory management, and third-party marketing tools.</p>
-          </div>
-          <div class="service-tags"><span class="tag tag-tier-standard">Standard</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Dev</span></div>
-        </div>
-
-        <!-- 06 -->
-        <div class="service-item anim-fade-up" data-function="marketing" data-tier="standard">
-          <div>
-            <h3>Conversion Rate Audit</h3>
-            <p>Heatmap analysis, session recordings, and UX friction points identification for higher AOV.</p>
-          </div>
-          <div class="service-tags"><span class="tag tag-tier-standard">Standard</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Marketing</span></div>
-        </div>
-
-        <!-- 07 -->
-        <div class="service-item anim-fade-up" data-function="seo" data-tier="basic">
-          <div>
-            <h3>XML Sitemap Generation</h3>
-            <p>Creation and submission of clean, logical XML sitemaps to Google Search Console.</p>
-          </div>
-          <div class="service-tags"><span class="tag tag-tier-basic">Basic</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">SEO</span></div>
-        </div>
-
-        <!-- 08 -->
-        <div class="service-item anim-fade-up" data-function="strategy" data-tier="standard">
-          <div>
-            <h3>Offer & Pricing Strategy</h3>
-            <p>Structuring bundles, upsells, and pricing tiers to increase average order value and margin.</p>
-          </div>
-          <div class="service-tags"><span class="tag tag-tier-standard">Standard</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Strategy</span></div>
-        </div>
-
-        <!-- 09 -->
-        <div class="service-item anim-fade-up" data-function="design" data-tier="basic">
-          <div>
-            <h3>Product Page Optimisation</h3>
-            <p>Improving product images, copy layout, and adding trust signals to a specific product page.</p>
-          </div>
-          <div class="service-tags"><span class="tag tag-tier-basic">Basic</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Design</span></div>
-        </div>
-
-        <!-- 10 -->
-        <div class="service-item anim-fade-up" data-function="development" data-tier="premium">
-          <div>
-            <h3>Headless Commerce Setup</h3>
-            <p>Decoupling the frontend from the backend for lightning-fast speeds and custom experiences.</p>
-          </div>
-          <div class="service-tags"><span class="tag tag-tier-premium">Premium</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Dev</span></div>
-        </div>
-
-        <!-- 11 -->
-        <div class="service-item anim-fade-up" data-function="marketing" data-tier="premium">
-          <div>
-            <h3>Email Lifecycle Architecture</h3>
-            <p>Building automated Klaviyo/Omnisend flows: welcome, abandoned cart, post-purchase, win-back.</p>
-          </div>
-          <div class="service-tags"><span class="tag tag-tier-premium">Premium</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Marketing</span></div>
-        </div>
-
-        <!-- 12 -->
-        <div class="service-item anim-fade-up" data-function="seo" data-tier="standard">
-          <div>
-            <h3>Collection Page SEO</h3>
-            <p>Optimising category and collection pages for high-intent keyword ranking and better UX.</p>
-          </div>
-          <div class="service-tags"><span class="tag tag-tier-standard">Standard</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">SEO</span></div>
-        </div>
-
-        <!-- 13 -->
-        <div class="service-item anim-fade-up" data-function="strategy" data-tier="basic">
-          <div>
-            <h3>Competitor Analysis Report</h3>
-            <p>A breakdown of what your top 3 competitors are doing better and where your gaps are.</p>
-          </div>
-          <div class="service-tags"><span class="tag tag-tier-basic">Basic</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Strategy</span></div>
-        </div>
-
-        <!-- 14 -->
-        <div class="service-item anim-fade-up" data-function="design" data-tier="standard">
-          <div>
-            <h3>Mobile UX Overhaul</h3>
-            <p>Redesigning the mobile buying journey for thumb-friendly navigation and 1-click checkouts.</p>
-          </div>
-          <div class="service-tags"><span class="tag tag-tier-standard">Standard</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Design</span></div>
-        </div>
-
-        <!-- 15 -->
-        <div class="service-item anim-fade-up" data-function="development" data-tier="basic">
-          <div>
-            <h3>Site Speed Optimisation</h3>
-            <p>Image compression, lazy loading, and script deferral to improve Core Web Vitals scores.</p>
-          </div>
-          <div class="service-tags"><span class="tag tag-tier-basic">Basic</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Dev</span></div>
-        </div>
-
-        <!-- 16 -->
-        <div class="service-item anim-fade-up" data-function="marketing" data-tier="premium">
-          <div>
-            <h3>TikTok Ads Management</h3>
-            <p>Full creative strategy, influencer whitelisting, and daily optimisation for TikTok Shop.</p>
-          </div>
-          <div class="service-tags"><span class="tag tag-tier-premium">Premium</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Marketing</span></div>
-        </div>
-
-        <!-- 17 -->
-        <div class="service-item anim-fade-up" data-function="seo" data-tier="premium">
-          <div>
-            <h3>Content & Blog Strategy</h3>
-            <p>Building a topical authority map and writing SEO-optimised articles that drive organic sales.</p>
-          </div>
-          <div class="service-tags"><span class="tag tag-tier-premium">Premium</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">SEO</span></div>
-        </div>
-
-        <!-- 18 -->
-        <div class="service-item anim-fade-up" data-function="strategy" data-tier="standard">
-          <div>
-            <h3>Subscription Model Setup</h3>
-            <p>Consulting and technical setup for recurring revenue models (Recharge, Bold, etc.).</p>
-          </div>
-          <div class="service-tags"><span class="tag tag-tier-standard">Standard</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Strategy</span></div>
-        </div>
-
-        <!-- 19 -->
-        <div class="service-item anim-fade-up" data-function="design" data-tier="basic">
-          <div>
-            <h3>Brand Banner Design</h3>
-            <p>Custom graphic design for your homepage hero, promo banners, and seasonal campaigns.</p>
-          </div>
-          <div class="service-tags"><span class="tag tag-tier-basic">Basic</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Design</span></div>
-        </div>
-
-        <!-- 20 -->
-        <div class="service-item anim-fade-up" data-function="development" data-tier="standard">
-          <div>
-            <h3>Checkout Customisation</h3>
-            <p>Adding trust badges, custom fields, and upsell widgets directly to the checkout flow.</p>
-          </div>
-          <div class="service-tags"><span class="tag tag-tier-standard">Standard</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Dev</span></div>
-        </div>
-
-        <!-- 21 -->
-        <div class="service-item anim-fade-up" data-function="marketing" data-tier="standard">
-          <div>
-            <h3>Google Shopping Feed</h3>
-            <p>Merchant Center setup, product feed creation, and troubleshooting disapproved items.</p>
-          </div>
-          <div class="service-tags"><span class="tag tag-tier-standard">Standard</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Marketing</span></div>
-        </div>
-
-        <!-- 22 -->
-        <div class="service-item anim-fade-up" data-function="seo" data-tier="basic">
-          <div>
-            <h3>Meta Tag & Schema Fix</h3>
-            <p>Fixing missing title tags, meta descriptions, and structured data for rich snippets.</p>
-          </div>
-          <div class="service-tags"><span class="tag tag-tier-basic">Basic</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">SEO</span></div>
-        </div>
-
-        <!-- 23 -->
-        <div class="service-item anim-fade-up" data-function="strategy" data-tier="premium">
-          <div>
-            <h3>International Expansion</h3>
-            <p>Multi-currency, localized domains, and regional logistics integration for global scaling.</p>
-          </div>
-          <div class="service-tags"><span class="tag tag-tier-premium">Premium</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Strategy</span></div>
-        </div>
-
-        <!-- 24 -->
-        <div class="service-item anim-fade-up" data-function="design" data-tier="standard">
-          <div>
-            <h3>Cart Drawer UX</h3>
-            <p>Optimising the slide-out cart to push cross-sells, free shipping thresholds, and easy checkout.</p>
-          </div>
-          <div class="service-tags"><span class="tag tag-tier-standard">Standard</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Design</span></div>
-        </div>
-
-        <!-- 25 -->
-        <div class="service-item anim-fade-up" data-function="development" data-tier="basic">
-          <div>
-            <h3>Broken Link Repair</h3>
-            <p>Site-wide scan and redirection (301s) for all broken links and 404 errors.</p>
-          </div>
-          <div class="service-tags"><span class="tag tag-tier-basic">Basic</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Dev</span></div>
-        </div>
-
-        <!-- 26 -->
-        <div class="service-item anim-fade-up" data-function="marketing" data-tier="basic">
-          <div>
-            <h3>Abandoned Cart Email</h3>
-            <p>Writing and setting up a single, high-converting abandoned checkout recovery email.</p>
-          </div>
-          <div class="service-tags"><span class="tag tag-tier-basic">Basic</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Marketing</span></div>
-        </div>
-
-        <!-- 27 -->
-        <div class="service-item anim-fade-up" data-function="seo" data-tier="standard">
-          <div>
-            <h3>Redirect Strategy</h3>
-            <p>Mapping and implementing 301 redirects during site migrations to preserve rankings.</p>
-          </div>
-          <div class="service-tags"><span class="tag tag-tier-standard">Standard</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">SEO</span></div>
-        </div>
-
-        <!-- 28 -->
-        <div class="service-item anim-fade-up" data-function="strategy" data-tier="basic">
-          <div>
-            <h3>Customer Journey Mapping</h3>
-            <p>Documenting the exact steps a user takes from first ad click to final checkout.</p>
-          </div>
-          <div class="service-tags"><span class="tag tag-tier-basic">Basic</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Strategy</span></div>
-        </div>
-
-        <!-- 29 -->
-        <div class="service-item anim-fade-up" data-function="design" data-tier="premium">
-          <div>
-            <h3>Brand Identity Refresh</h3>
-            <p>Complete visual overhaul: logo, typography, color palette, and packaging design.</p>
-          </div>
-          <div class="service-tags"><span class="tag tag-tier-premium">Premium</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Design</span></div>
-        </div>
-
-        <!-- 30 -->
-        <div class="service-item anim-fade-up" data-function="development" data-tier="standard">
-          <div>
-            <h3>Custom Shopify Apps</h3>
-            <p>Building bespoke private apps for unique product configurators or B2B pricing logic.</p>
-          </div>
-          <div class="service-tags"><span class="tag tag-tier-standard">Standard</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Dev</span></div>
-        </div>
-        
-        <!-- 31 -->
-        <div class="service-item anim-fade-up" data-function="marketing" data-tier="premium">
-          <div>
-            <h3>Retention & Loyalty Strategy</h3>
-            <p>Setting up points programs, VIP tiers, and referral systems to increase LTV.</p>
-          </div>
-          <div class="service-tags"><span class="tag tag-tier-premium">Premium</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Marketing</span></div>
-        </div>
-
-        <!-- 32 -->
-        <div class="service-item anim-fade-up" data-function="seo" data-tier="basic">
-          <div>
-            <h3>Search Console Setup</h3>
-            <p>Domain verification, property setup, and fixing manual actions or coverage issues.</p>
-          </div>
-          <div class="service-tags"><span class="tag tag-tier-basic">Basic</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">SEO</span></div>
-        </div>
-
+        <!-- Item 1 -->
+        <div class="service-item anim-fade-up" data-function="strategy" data-tier="premium"><div><h3>Ecommerce Growth Audit</h3><p>Deep-dive diagnostic into your current constraints, customer journey, and commercial bottlenecks.</p></div><div class="service-tags"><span class="tag tag-tier-premium">Premium</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Strategy & Growth</span></div></div>
+        <!-- Item 2 -->
+        <div class="service-item anim-fade-up" data-function="design" data-tier="premium"><div><h3>Custom Shopify Theme Build</h3><p>Bespoke, high-performance theme architecture designed from scratch to match your brand.</p></div><div class="service-tags"><span class="tag tag-tier-premium">Premium</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">UX & Design</span></div></div>
+        <!-- Item 3 -->
+        <div class="service-item anim-fade-up" data-function="seo" data-tier="standard"><div><h3>Technical SEO Overhaul</h3><p>Fixing crawl errors, broken links, canonical tags, and schema markup across the entire site.</p></div><div class="service-tags"><span class="tag tag-tier-standard">Standard</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Technical SEO</span></div></div>
+        <!-- Item 4 -->
+        <div class="service-item anim-fade-up" data-function="marketing" data-tier="basic"><div><h3>Meta Ads Setup</h3><p>Facebook and Instagram pixel installation, conversion API setup, and initial campaign structure.</p></div><div class="service-tags"><span class="tag tag-tier-basic">Basic</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Marketing & CRO</span></div></div>
+        <!-- Item 5 -->
+        <div class="service-item anim-fade-up" data-function="development" data-tier="standard"><div><h3>App & Integration Setup</h3><p>Connecting your store to ERPs, CRMs, inventory management, and third-party marketing tools.</p></div><div class="service-tags"><span class="tag tag-tier-standard">Standard</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Development</span></div></div>
+        <!-- Item 6 -->
+        <div class="service-item anim-fade-up" data-function="marketing" data-tier="standard"><div><h3>Conversion Rate Audit</h3><p>Heatmap analysis, session recordings, and UX friction points identification for higher AOV.</p></div><div class="service-tags"><span class="tag tag-tier-standard">Standard</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Marketing & CRO</span></div></div>
+        <!-- Item 7 -->
+        <div class="service-item anim-fade-up" data-function="seo" data-tier="basic"><div><h3>XML Sitemap Generation</h3><p>Creation and submission of clean, logical XML sitemaps to Google Search Console.</p></div><div class="service-tags"><span class="tag tag-tier-basic">Basic</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Technical SEO</span></div></div>
+        <!-- Item 8 -->
+        <div class="service-item anim-fade-up" data-function="strategy" data-tier="standard"><div><h3>Offer & Pricing Strategy</h3><p>Structuring bundles, upsells, and pricing tiers to increase average order value and margin.</p></div><div class="service-tags"><span class="tag tag-tier-standard">Standard</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Strategy & Growth</span></div></div>
+        <!-- Item 9 -->
+        <div class="service-item anim-fade-up" data-function="design" data-tier="basic"><div><h3>Product Page Optimisation</h3><p>Improving product images, copy layout, and adding trust signals to a specific product page.</p></div><div class="service-tags"><span class="tag tag-tier-basic">Basic</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">UX & Design</span></div></div>
+        <!-- Item 10 -->
+        <div class="service-item anim-fade-up" data-function="development" data-tier="premium"><div><h3>Headless Commerce Setup</h3><p>Decoupling the frontend from the backend for lightning-fast speeds and custom experiences.</p></div><div class="service-tags"><span class="tag tag-tier-premium">Premium</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Development</span></div></div>
+        <!-- Item 11 -->
+        <div class="service-item anim-fade-up" data-function="marketing" data-tier="premium"><div><h3>Email Lifecycle Architecture</h3><p>Building automated Klaviyo/Omnisend flows: welcome, abandoned cart, post-purchase, win-back.</p></div><div class="service-tags"><span class="tag tag-tier-premium">Premium</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Marketing & CRO</span></div></div>
+        <!-- Item 12 -->
+        <div class="service-item anim-fade-up" data-function="seo" data-tier="standard"><div><h3>Collection Page SEO</h3><p>Optimising category and collection pages for high-intent keyword ranking and better UX.</p></div><div class="service-tags"><span class="tag tag-tier-standard">Standard</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Technical SEO</span></div></div>
+        <!-- Item 13 -->
+        <div class="service-item anim-fade-up" data-function="strategy" data-tier="basic"><div><h3>Competitor Analysis Report</h3><p>A breakdown of what your top 3 competitors are doing better and where your gaps are.</p></div><div class="service-tags"><span class="tag tag-tier-basic">Basic</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Strategy & Growth</span></div></div>
+        <!-- Item 14 -->
+        <div class="service-item anim-fade-up" data-function="design" data-tier="standard"><div><h3>Mobile UX Overhaul</h3><p>Redesigning the mobile buying journey for thumb-friendly navigation and 1-click checkouts.</p></div><div class="service-tags"><span class="tag tag-tier-standard">Standard</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">UX & Design</span></div></div>
+        <!-- Item 15 -->
+        <div class="service-item anim-fade-up" data-function="development" data-tier="basic"><div><h3>Site Speed Optimisation</h3><p>Image compression, lazy loading, and script deferral to improve Core Web Vitals scores.</p></div><div class="service-tags"><span class="tag tag-tier-basic">Basic</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Development</span></div></div>
+        <!-- Item 16 -->
+        <div class="service-item anim-fade-up" data-function="marketing" data-tier="premium"><div><h3>TikTok Ads Management</h3><p>Full creative strategy, influencer whitelisting, and daily optimisation for TikTok Shop.</p></div><div class="service-tags"><span class="tag tag-tier-premium">Premium</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Marketing & CRO</span></div></div>
+        <!-- Item 17 -->
+        <div class="service-item anim-fade-up" data-function="seo" data-tier="premium"><div><h3>Content & Blog Strategy</h3><p>Building a topical authority map and writing SEO-optimised articles that drive organic sales.</p></div><div class="service-tags"><span class="tag tag-tier-premium">Premium</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Technical SEO</span></div></div>
+        <!-- Item 18 -->
+        <div class="service-item anim-fade-up" data-function="strategy" data-tier="standard"><div><h3>Subscription Model Setup</h3><p>Consulting and technical setup for recurring revenue models (Recharge, Bold, etc.).</p></div><div class="service-tags"><span class="tag tag-tier-standard">Standard</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Strategy & Growth</span></div></div>
+        <!-- Item 19 -->
+        <div class="service-item anim-fade-up" data-function="design" data-tier="basic"><div><h3>Brand Banner Design</h3><p>Custom graphic design for your homepage hero, promo banners, and seasonal campaigns.</p></div><div class="service-tags"><span class="tag tag-tier-basic">Basic</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">UX & Design</span></div></div>
+        <!-- Item 20 -->
+        <div class="service-item anim-fade-up" data-function="development" data-tier="standard"><div><h3>Checkout Customisation</h3><p>Adding trust badges, custom fields, and upsell widgets directly to the checkout flow.</p></div><div class="service-tags"><span class="tag tag-tier-standard">Standard</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Development</span></div></div>
+        <!-- Item 21 -->
+        <div class="service-item anim-fade-up" data-function="marketing" data-tier="standard"><div><h3>Google Shopping Feed</h3><p>Merchant Center setup, product feed creation, and troubleshooting disapproved items.</p></div><div class="service-tags"><span class="tag tag-tier-standard">Standard</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Marketing & CRO</span></div></div>
+        <!-- Item 22 -->
+        <div class="service-item anim-fade-up" data-function="seo" data-tier="basic"><div><h3>Meta Tag & Schema Fix</h3><p>Fixing missing title tags, meta descriptions, and structured data for rich snippets.</p></div><div class="service-tags"><span class="tag tag-tier-basic">Basic</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Technical SEO</span></div></div>
+        <!-- Item 23 -->
+        <div class="service-item anim-fade-up" data-function="strategy" data-tier="premium"><div><h3>International Expansion</h3><p>Multi-currency, localized domains, and regional logistics integration for global scaling.</p></div><div class="service-tags"><span class="tag tag-tier-premium">Premium</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Strategy & Growth</span></div></div>
+        <!-- Item 24 -->
+        <div class="service-item anim-fade-up" data-function="design" data-tier="standard"><div><h3>Cart Drawer UX</h3><p>Optimising the slide-out cart to push cross-sells, free shipping thresholds, and easy checkout.</p></div><div class="service-tags"><span class="tag tag-tier-standard">Standard</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">UX & Design</span></div></div>
+        <!-- Item 25 -->
+        <div class="service-item anim-fade-up" data-function="development" data-tier="basic"><div><h3>Broken Link Repair</h3><p>Site-wide scan and redirection (301s) for all broken links and 404 errors.</p></div><div class="service-tags"><span class="tag tag-tier-basic">Basic</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Development</span></div></div>
+        <!-- Item 26 -->
+        <div class="service-item anim-fade-up" data-function="marketing" data-tier="basic"><div><h3>Abandoned Cart Email</h3><p>Writing and setting up a single, high-converting abandoned checkout recovery email.</p></div><div class="service-tags"><span class="tag tag-tier-basic">Basic</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Marketing & CRO</span></div></div>
+        <!-- Item 27 -->
+        <div class="service-item anim-fade-up" data-function="seo" data-tier="standard"><div><h3>Redirect Strategy</h3><p>Mapping and implementing 301 redirects during site migrations to preserve rankings.</p></div><div class="service-tags"><span class="tag tag-tier-standard">Standard</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Technical SEO</span></div></div>
+        <!-- Item 28 -->
+        <div class="service-item anim-fade-up" data-function="strategy" data-tier="basic"><div><h3>Customer Journey Mapping</h3><p>Documenting the exact steps a user takes from first ad click to final checkout.</p></div><div class="service-tags"><span class="tag tag-tier-basic">Basic</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Strategy & Growth</span></div></div>
+        <!-- Item 29 -->
+        <div class="service-item anim-fade-up" data-function="design" data-tier="premium"><div><h3>Brand Identity Refresh</h3><p>Complete visual overhaul: logo, typography, color palette, and packaging design.</p></div><div class="service-tags"><span class="tag tag-tier-premium">Premium</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">UX & Design</span></div></div>
+        <!-- Item 30 -->
+        <div class="service-item anim-fade-up" data-function="development" data-tier="standard"><div><h3>Custom Shopify Apps</h3><p>Building bespoke private apps for unique product configurators or B2B pricing logic.</p></div><div class="service-tags"><span class="tag tag-tier-standard">Standard</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Development</span></div></div>
+        <!-- Item 31 -->
+        <div class="service-item anim-fade-up" data-function="marketing" data-tier="premium"><div><h3>Retention & Loyalty Strategy</h3><p>Setting up points programs, VIP tiers, and referral systems to increase LTV.</p></div><div class="service-tags"><span class="tag tag-tier-premium">Premium</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Marketing & CRO</span></div></div>
+        <!-- Item 32 -->
+        <div class="service-item anim-fade-up" data-function="seo" data-tier="basic"><div><h3>Search Console Setup</h3><p>Domain verification, property setup, and fixing manual actions or coverage issues.</p></div><div class="service-tags"><span class="tag tag-tier-basic">Basic</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Technical SEO</span></div></div>
+        <!-- Item 33 -->
+        <div class="service-item anim-fade-up" data-function="strategy" data-tier="premium"><div><h3>B2B Wholesale Portal</h3><p>Setting up net terms, tiered pricing, and bulk ordering directly on your storefront.</p></div><div class="service-tags"><span class="tag tag-tier-premium">Premium</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Strategy & Growth</span></div></div>
+        <!-- Item 34 -->
+        <div class="service-item anim-fade-up" data-function="design" data-tier="basic"><div><h3>Email Template Design</h3><p>Designing 3 custom, mobile-responsive templates for your email marketing campaigns.</p></div><div class="service-tags"><span class="tag tag-tier-basic">Basic</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">UX & Design</span></div></div>
+        <!-- Item 35 -->
+        <div class="service-item anim-fade-up" data-function="development" data-tier="premium"><div><h3>Custom API Integration</h3><p>Connecting bespoke internal software or legacy systems directly to your storefront.</p></div><div class="service-tags"><span class="tag tag-tier-premium">Premium</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Development</span></div></div>
+        <!-- Item 36 -->
+        <div class="service-item anim-fade-up" data-function="marketing" data-tier="standard"><div><h3>Influencer Outreach</h3><p>Identifying, contacting, and managing micro-influencers for product seeding campaigns.</p></div><div class="service-tags"><span class="tag tag-tier-standard">Standard</span><span class="tag" style="border:1px solid var(--line); color:var(--muted);">Marketing & CRO</span></div></div>
       </div>
+
+      <div class="pagination-controls">
+        <button class="page-btn" id="prev-btn" disabled>← Prev</button>
+        <div class="pagination-numbers" id="pagination-numbers"></div>
+        <button class="page-btn" id="next-btn">Next →</button>
+      </div>
+
     </section>
   </main>
 
@@ -493,49 +214,93 @@
       const yearSpan = document.getElementById("year");
       if (yearSpan) yearSpan.textContent = new Date().getFullYear();
 
-      // --- Dual Filter Logic ---
+      // --- DUAL FILTER & PAGINATION LOGIC ---
       const functionBtns = document.querySelectorAll("#function-filters .filter-btn");
       const tierBtns = document.querySelectorAll("#tier-filters .filter-btn");
-      const serviceItems = document.querySelectorAll(".service-item");
+      const serviceItems = Array.from(document.querySelectorAll(".service-item"));
+      
+      const prevBtn = document.getElementById("prev-btn");
+      const nextBtn = document.getElementById("next-btn");
+      const paginationNumbers = document.getElementById("pagination-numbers");
 
       let activeFunction = "all";
       let activeTier = "all";
+      let currentPage = 1;
+      const itemsPerPage = 12;
 
-      function filterServices() {
-        serviceItems.forEach(item => {
+      function updateDisplay() {
+        const filteredItems = serviceItems.filter(item => {
           const itemFunc = item.getAttribute("data-function");
           const itemTier = item.getAttribute("data-tier");
-          
-          const matchesFunction = (activeFunction === "all" || itemFunc === activeFunction);
+          const matchesFunc = (activeFunction === "all" || itemFunc === activeFunction);
           const matchesTier = (activeTier === "all" || itemTier === activeTier);
-
-          if (matchesFunction && matchesTier) {
-            item.classList.remove("hidden");
-          } else {
-            item.classList.add("hidden");
-          }
+          return matchesFunc && matchesTier;
         });
+
+        const totalPages = Math.ceil(filteredItems.length / itemsPerPage) || 1;
+        if (currentPage > totalPages) currentPage = totalPages;
+        if (currentPage < 1) currentPage = 1;
+
+        serviceItems.forEach(item => item.classList.add("hidden"));
+
+        const startIndex = (currentPage - 1) * itemsPerPage;
+        const endIndex = startIndex + itemsPerPage;
+        filteredItems.slice(startIndex, endIndex).forEach(item => item.classList.remove("hidden"));
+
+        prevBtn.disabled = currentPage === 1;
+        nextBtn.disabled = currentPage === totalPages;
+
+        paginationNumbers.innerHTML = "";
+        for (let i = 1; i <= totalPages; i++) {
+          if (i === 1 || i === totalPages || (i >= currentPage - 2 && i <= currentPage + 2)) {
+            const btn = document.createElement("button");
+            btn.className = "page-num" + (i === currentPage ? " active" : "");
+            btn.textContent = i;
+            btn.addEventListener("click", () => {
+              currentPage = i;
+              updateDisplay();
+              document.querySelector(".section-wrap").scrollIntoView({ behavior: 'smooth' });
+            });
+            paginationNumbers.appendChild(btn);
+          } else if (i === currentPage - 3 || i === currentPage + 3) {
+            const span = document.createElement("span");
+            span.textContent = "...";
+            span.style.color = "var(--muted)";
+            span.style.display = "flex";
+            span.style.alignItems = "center";
+            paginationNumbers.appendChild(span);
+          }
+        }
       }
 
-      // Handle Function Clicks
       functionBtns.forEach(btn => {
         btn.addEventListener("click", () => {
           functionBtns.forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
           activeFunction = btn.getAttribute("data-filter");
-          filterServices();
+          currentPage = 1;
+          updateDisplay();
         });
       });
 
-      // Handle Tier Clicks
       tierBtns.forEach(btn => {
         btn.addEventListener("click", () => {
           tierBtns.forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
           activeTier = btn.getAttribute("data-filter");
-          filterServices();
+          currentPage = 1;
+          updateDisplay();
         });
       });
+
+      prevBtn.addEventListener("click", () => {
+        if (currentPage > 1) { currentPage--; updateDisplay(); }
+      });
+      nextBtn.addEventListener("click", () => {
+        currentPage++; updateDisplay();
+      });
+
+      updateDisplay();
     });
   </script>
 </body>
