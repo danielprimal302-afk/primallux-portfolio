@@ -18,11 +18,18 @@
 
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="PRIMAL LUX home">
-      <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796741311/1796495929223_o8cj8n.jpg" alt="PRIMAL LUX Logo" class="site-logo">
+      <!-- UPDATED LOGO LINK HERE -->
+      <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796743957/file_000000009b008210a8b362910a2060f0_ucezqp.png" alt="PRIMAL LUX Logo" class="site-logo">
     </a>
     
-    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
-    <nav class="main-nav">
+    <!-- MENU BUTTON -->
+    <button class="menu-toggle" id="mobile-menu-btn" aria-label="Open navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+    </button>
+    
+    <!-- NAVIGATION -->
+    <nav class="main-nav" id="main-nav">
       <a href="index.html" class="nav-link active">Home</a>
       <a href="work.html" class="nav-link">Our Work</a>
       <a href="case-studies.html" class="nav-link">Case Studies</a>
@@ -94,18 +101,19 @@
       </div>
       
       <div class="featured-grid expanded-grid">
-        <article class="feature-large">
+        <!-- Added links to the images so they go to the work page -->
+        <a href="work.html" class="feature-large">
           <img loading="lazy" src="https://res.cloudinary.com/drldven2x/image/upload/v1796740839/coffee-store_ad32ia.webp" alt="Coffee ecommerce store">
           <div><span>STORE EXPERIENCE / CONCEPT</span><h3>Artisan Coffee</h3></div>
-        </article>
-        <article class="feature-small">
+        </a>
+        <a href="work.html" class="feature-small">
           <img loading="lazy" src="https://res.cloudinary.com/drldven2x/image/upload/v1796740839/fishing-raft-store_yfu45t.webp" alt="Fishing raft store">
           <div><span>STORE EXPERIENCE / CONCEPT</span><h3>Fishing Raft</h3></div>
-        </article>
-        <article class="feature-small">
+        </a>
+        <a href="work.html" class="feature-small">
           <img loading="lazy" src="https://res.cloudinary.com/drldven2x/image/upload/v1796740838/snack-subscription-store_ffql46.webp" alt="Snack subscription ecommerce store">
           <div><span>STORE EXPERIENCE / CONCEPT</span><h3>Snack Subscription</h3></div>
-        </article>
+        </a>
       </div>
     </section>
 
@@ -146,22 +154,22 @@
         </div>
       </div>
       <div class="client-grid">
-        <article class="client-card">
+        <a href="case-studies.html" class="client-card">
           <img loading="lazy" src="https://res.cloudinary.com/drldven2x/image/upload/v1793811615/client-site-darn-tough_q2zumc.jpg" alt="Darn Tough Site">
           <h3>Darn Tough</h3>
-        </article>
-        <article class="client-card">
+        </a>
+        <a href="case-studies.html" class="client-card">
           <img loading="lazy" src="https://res.cloudinary.com/drldven2x/image/upload/v1793811611/client-site-retrospec_paxufr.jpg" alt="Retrospec Site">
           <h3>Retrospec</h3>
-        </article>
-        <article class="client-card">
+        </a>
+        <a href="case-studies.html" class="client-card">
           <img loading="lazy" src="https://res.cloudinary.com/drldven2x/image/upload/v1793811613/client-site-music-box-attic_e9dmvf.jpg" alt="Music Box Attic">
           <h3>Music Box Attic</h3>
-        </article>
-        <article class="client-card">
+        </a>
+        <a href="case-studies.html" class="client-card">
           <img loading="lazy" src="https://res.cloudinary.com/drldven2x/image/upload/v1793811618/client-site-childrens-hha_nsy0a2.jpg" alt="Children's HHA">
           <h3>Children's HHA</h3>
-        </article>
+        </a>
       </div>
     </section>
 
@@ -217,6 +225,32 @@
     </div>
   </footer>
   
-  <script src="script.js"></script>
+  <!-- Script moved inline to guarantee the mobile menu clicks -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Mobile Menu Toggle Logic
+      const menuBtn = document.getElementById("mobile-menu-btn");
+      const mainNav = document.getElementById("main-nav");
+
+      if (menuBtn && mainNav) {
+        menuBtn.addEventListener("click", () => {
+          const isOpen = mainNav.classList.contains("open");
+          if (isOpen) {
+            mainNav.classList.remove("open");
+            menuBtn.setAttribute("aria-expanded", "false");
+          } else {
+            mainNav.classList.add("open");
+            menuBtn.setAttribute("aria-expanded", "true");
+          }
+        });
+      }
+
+      // 2. Set dynamic year in footer
+      const yearSpan = document.getElementById("year");
+      if (yearSpan) {
+        yearSpan.textContent = new Date().getFullYear();
+      }
+    });
+  </script>
 </body>
-</html>
+            </html>
