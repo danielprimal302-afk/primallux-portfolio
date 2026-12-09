@@ -1,5 +1,152 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Meet PRIMAL LUX and learn about the agency's approach to ecommerce growth."><title>About PRIMAL LUX | PRIMAL LUX</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head><body><header class="site-header"><a class="brand" href="index.html" aria-label="PRIMAL LUX home"><img src="https://res.cloudinary.com/drldven2x/image/upload/v1796741311/1796495929223_o8cj8n.jpg" alt="PRIMAL LUX logo"></a>
-    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
-    <nav class="main-nav"><a href="index.html" class="nav-link ">Home</a><a href="work.html" class="nav-link ">Our Work</a><a href="case-studies.html" class="nav-link ">Case Studies</a><a href="services.html" class="nav-link ">Services</a><a href="about.html" class="nav-link active">About</a><a href="showreel.html" class="nav-link ">Showreel</a><a href="contact.html" class="nav-link ">Contact</a><a class="nav-cta" href="contact.html">Start a project <span>↗</span></a></nav></header><main><section class="page-hero section-wrap"><div class="eyebrow reveal">05 / 07 — ABOUT PRIMAL LUX</div><h1 class="page-title reveal">Commerce should<br>feel <em>effortless.</em></h1><p class="page-lead reveal">PRIMAL LUX is an independent ecommerce growth agency focused on the decisions and details that shape how customers experience a brand online.</p></section>
-<section class="about-founder section-wrap"><div class="founder-photo reveal"><img src="https://res.cloudinary.com/drldven2x/image/upload/v1796743957/file_000000009b008210a8b362910a2060f0_ucezqp.png" alt="Founder of PRIMAL LUX"></div><div class="founder-copy reveal"><div class="eyebrow">THE FOUNDER</div><h2>Abolade<br><em>Bayonle.</em></h2><p>PRIMAL LUX was built around a simple belief: ecommerce growth gets stronger when the customer experience and the business strategy are treated as one system.</p><p>Our work brings together creative thinking, practical implementation and commercial judgement — with a focus on solving the problem that matters most.</p><span class="founder-signature">PRIMAL LUX / FOUNDER</span></div></section>
-<section class="values section-wrap"><div class="eyebrow">OUR OPERATING PRINCIPLES</div><div class="values-grid"><article class="reveal"><span>01</span><h3>Clarity over noise</h3><p>Make the value easy to understand. Remove what distracts from it.</p></article><article class="reveal"><span>02</span><h3>Evidence over assumptions</h3><p>Diagnose before prescribing. Separate what is known from what needs testing.</p></article><article class="reveal"><span>03</span><h3>Experience over decoration</h3><p>Design should make the shopping journey work better, not simply look different.</p></article></div></section></main><footer class="site-footer"><div><a class="footer-brand" href="index.html">PRIMAL LUX<span>®</span></a><p>Where Commerce Meets Experience.</p></div><div class="footer-right"><a href="mailto:contact@primallux.trade">contact@primallux.trade</a><a href="tel:+2348059895069">+234 805 989 5069</a><span>© <span id="year"></span> PRIMAL LUX AGENCY</span></div></footer><script src="script.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Meet PRIMAL LUX and learn about the agency's approach to ecommerce growth.">
+  <title>About PRIMAL LUX | PRIMAL LUX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  
+  <style>
+    /* Page-specific typography for the emotional storytelling */
+    .about-story { padding-block: 80px 120px; }
+    .story-block { max-width: 800px; margin-bottom: 60px; }
+    .story-block h3 { font: 700 clamp(28px, 4vw, 42px)/1.1 Manrope; letter-spacing: -0.03em; margin-bottom: 25px; color: var(--ink); }
+    .story-block h3 em { font-family: var(--serif); color: var(--lime); font-style: italic; font-weight: 400; }
+    .story-block p { font-size: 18px; line-height: 1.8; color: #b5b8ae; margin-bottom: 20px; }
+    .story-block p strong { color: var(--ink); font-weight: 600; }
+    
+    .founder-quote { border-left: 2px solid var(--lime); padding-left: 30px; margin: 50px 0; font: 400 clamp(24px, 3vw, 32px)/1.4 var(--serif); color: var(--ink); font-style: italic; }
+    .founder-quote span { display: block; font-family: "DM Sans", sans-serif; font-size: 12px; font-style: normal; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="glow-orb orb-top"></div>
+  <div class="glow-orb orb-bottom"></div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="PRIMAL LUX home">
+      <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796743957/file_000000009b008210a8b362910a2060f0_ucezqp.png" alt="PRIMAL LUX Logo" class="site-logo">
+    </a>
+    <button class="menu-toggle" id="mobile-menu-btn" aria-label="Open navigation" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+    <nav class="main-nav" id="main-nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="work.html" class="nav-link">Our Work</a>
+      <a href="case-studies.html" class="nav-link">Case Studies</a>
+      <a href="services.html" class="nav-link">Services</a>
+      <a href="about.html" class="nav-link active">About</a>
+      <a href="showreel.html" class="nav-link">Showreel</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+      <a class="nav-cta" href="contact.html">Start a project <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero section-wrap anim-fade-up delay-1">
+      <div class="eyebrow">05 / 07 — ABOUT PRIMAL LUX</div>
+      <h1 class="page-title">Commerce should<br>feel <em>effortless.</em></h1>
+      <p class="page-lead">PRIMAL LUX is an independent ecommerce growth agency focused on the decisions and details that shape how customers experience a brand online.</p>
+    </section>
+
+    <section class="about-founder section-wrap" style="padding-top: 20px;">
+      <div class="founder-photo anim-scale-in delay-2">
+        <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796743957/file_000000009b008210a8b362910a2060f0_ucezqp.png" alt="Abolade Bayonle, Founder of PRIMAL LUX" style="object-fit: cover; object-position: top;">
+      </div>
+      <div class="founder-copy anim-fade-up delay-3">
+        <div class="eyebrow">THE FOUNDER</div>
+        <h2>Abolade<br><em>Bayonle.</em></h2>
+        <p>Abolade didn't start PRIMAL LUX to build another agency. He started it because he was tired of watching brilliant brands fail online—not because their products were bad, but because their digital experience didn't do them justice.</p>
+        <p>With a background spanning ecommerce operations, conversion strategy, and full-stack development, Abolade realized that the biggest constraint for most stores wasn't traffic or budget. It was the invisible friction between intention and action.</p>
+        <span class="founder-signature">PRIMAL LUX / FOUNDER</span>
+      </div>
+    </section>
+
+    <section class="about-story section-wrap">
+      
+      <div class="story-block anim-fade-up delay-4">
+        <div class="eyebrow">OUR STORY</div>
+        <h3>From frustration to <em>formula.</em></h3>
+        <p>We’ve seen the inside of hundreds of ecommerce businesses. We’ve audited the stores that look beautiful but can’t convert. We’ve fixed the ad accounts that spend thousands to acquire customers who never return.</p>
+        <p>What we found was a pattern: <strong>Growth doesn't happen by accident.</strong> It happens when strategy, design, technical SEO, and marketing stop working in silos and start operating as one unified system.</p>
+        <p>PRIMAL LUX was built to be that system. We are the bridge between a brand's vision and its customer's reality.</p>
+      </div>
+
+      <div class="founder-quote anim-fade-up delay-4">
+        "Most agencies sell you a service. We diagnose the real constraint, fix the actual bottleneck, and build the system that lets your store scale without you holding it together with tape."
+        <span>— Abolade Bayonle</span>
+      </div>
+
+      <div class="story-block anim-fade-up delay-5">
+        <div class="eyebrow">OUR VISION</div>
+        <h3>A world where great products <em>never</em> get lost.</h3>
+        <p>Our vision is simple: to make ecommerce effortless for the ambitious brands that deserve to be discovered. We want to close the gap between what a brand offers and how it is experienced online. When that gap closes, trust is built, revenue follows, and the brand becomes unforgettable.</p>
+      </div>
+
+      <div class="story-block anim-fade-up delay-5">
+        <div class="eyebrow">OUR MISSION</div>
+        <h3>Engineer growth, not <em>hype.</em></h3>
+        <p>We are not here to sell you a checklist of services or a shiny new redesign that looks good but does nothing. Our mission is to engineer the mechanics of your growth—fixing the technical foundations, sharpening the customer journey, and building the marketing engine that converts attention into lasting customer value.</p>
+      </div>
+
+    </section>
+
+    <section class="values section-wrap">
+      <div class="eyebrow anim-fade-up delay-6">OUR OPERATING PRINCIPLES</div>
+      <div class="values-grid">
+        <article class="anim-fade-up delay-6">
+          <span>01</span>
+          <h3>Clarity over noise</h3>
+          <p>Make the value easy to understand. Remove what distracts from it. We obsess over the path of least resistance for your customer.</p>
+        </article>
+        <article class="anim-fade-up delay-6">
+          <span>02</span>
+          <h3>Evidence over assumptions</h3>
+          <p>Diagnose before prescribing. We separate what is known from what needs testing. We don't guess; we measure, iterate, and prove.</p>
+        </article>
+        <article class="anim-fade-up delay-7">
+          <span>03</span>
+          <h3>Experience over decoration</h3>
+          <p>Design should make the shopping journey work better, not simply look different. A beautiful store is useless if it doesn't make the next step obvious.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <a class="footer-brand" href="index.html">PRIMAL LUX<span>®</span></a>
+      <p>Where Commerce Meets Experience.</p>
+    </div>
+    <div class="footer-right">
+      <a href="mailto:contact@primallux.trade">contact@primallux.trade</a>
+      <a href="tel:+2348059895069">+234 805 989 5069</a>
+      <span>© <span id="year"></span> PRIMAL LUX AGENCY</span>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Mobile Menu
+      const menuBtn = document.getElementById("mobile-menu-btn");
+      const mainNav = document.getElementById("main-nav");
+      if (menuBtn && mainNav) {
+        menuBtn.addEventListener("click", () => {
+          mainNav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", mainNav.classList.contains("open"));
+        });
+      }
+      // Footer Year
+      const yearSpan = document.getElementById("year");
+      if (yearSpan) {
+        yearSpan.textContent = new Date().getFullYear();
+      }
+    });
+  </script>
+</body>
+</html>
