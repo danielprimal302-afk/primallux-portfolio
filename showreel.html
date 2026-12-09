@@ -11,6 +11,42 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  
+  <style>
+    /* Page-specific cinematic layout */
+    .showreel-hero { position: relative; padding: 120px 0 80px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .showreel-hero h1 { font: 800 clamp(48px, 8vw, 90px)/1.05 Manrope; letter-spacing: -0.05em; margin-bottom: 25px; color: var(--ink); }
+    .showreel-hero h1 em { font-family: var(--serif); font-weight: 400; color: var(--lime); }
+    .showreel-hero p { color: var(--muted); max-width: 600px; font-size: 18px; line-height: 1.8; }
+    
+    .featured-video-wrapper {
+      width: min(1200px, calc(100% - 9vw));
+      margin: 0 auto 100px;
+      aspect-ratio: 16/9;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+      background: #000;
+    }
+    .featured-video-wrapper iframe { width: 100%; height: 100%; border: none; }
+
+    .video-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; width: min(1200px, calc(100% - 9vw)); margin: 0 auto 120px; }
+    .video-card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; transition: transform 0.3s ease; }
+    .video-card:hover { transform: translateY(-5px); border-color: var(--lime); }
+    .video-frame { aspect-ratio: 16/9; background: #000; position: relative; }
+    .video-frame iframe { width: 100%; height: 100%; border: none; }
+    .video-info { padding: 25px; }
+    .video-info span { font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--lime); font-weight: 700; display: block; margin-bottom: 8px; }
+    .video-info h3 { font: 600 20px Manrope; color: var(--ink); margin: 0; }
+
+    .showreel-note { text-align: center; color: var(--muted); font-size: 12px; letter-spacing: 0.05em; max-width: 700px; margin: 0 auto 100px; line-height: 1.8; padding: 0 5%; }
+
+    @media (max-width: 900px) {
+      .video-gallery { grid-template-columns: 1fr; }
+      .showreel-hero { padding: 80px 5% 50px; }
+    }
+  </style>
 </head>
 <body>
   <div class="bg-grid"></div>
@@ -37,67 +73,148 @@
   </header>
 
   <main>
-    <section class="page-hero section-wrap anim-fade-up delay-1">
-      <div class="eyebrow">06 / 07 — SHOWREEL</div>
-      <h1 class="page-title">The experience,<br><em>in motion.</em></h1>
-      <p class="page-lead">Website walkthroughs, motion pieces and video material supplied for the PRIMAL LUX portfolio. Select a video to watch it in place.</p>
+    <!-- CINEMATIC HERO -->
+    <section class="showreel-hero anim-fade-up delay-1">
+      <div class="eyebrow" style="justify-content: center; margin-bottom: 20px;">06 / 07 — SHOWREEL</div>
+      <h1>The experience,<br><em>in motion.</em></h1>
+      <p>Website walkthroughs, motion pieces and video material supplied for the PRIMAL LUX portfolio. Press play to see the work come alive.</p>
     </section>
 
-    <section class="showreel-feature section-wrap">
-      <div class="eyebrow anim-fade-up delay-2">FEATURED MOTION</div>
-      <div class="home-video-frame anim-scale-in delay-3">
-        <iframe src="https://player.cloudinary.com/embed/?cloud_name=drldven2x&public_id=hero-animation-2026-1200x900_ih44qp" title="Featured motion visual" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" playsinline allowfullscreen></iframe>
-      </div>
+    <!-- FEATURED VIDEO -->
+    <div class="featured-video-wrapper anim-scale-in delay-2">
+      <iframe src="https://player.cloudinary.com/embed/?cloud_name=drldven2x&public_id=hero-animation-2026-1200x900_ih44qp" title="Featured motion visual" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" playsinline allowfullscreen></iframe>
+    </div>
+
+    <!-- VIDEO GALLERY -->
+    <section class="video-gallery">
+      
+      <!-- 1 -->
+      <article class="video-card anim-fade-up delay-3">
+        <div class="video-frame">
+          <iframe src="https://player.cloudinary.com/embed/?cloud_name=drldven2x&public_id=Maison_Close___Official_website_-_High-end_lingerie_Maison_Close_-_EU_1_kdjgq3" title="Maison Close — website showcase" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" playsinline allowfullscreen></iframe>
+        </div>
+        <div class="video-info">
+          <span>WEBSITE SHOWCASE</span>
+          <h3>Maison Close — High-End Lingerie</h3>
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="video-card anim-fade-up delay-3">
+        <div class="video-frame">
+          <iframe src="https://player.cloudinary.com/embed/?cloud_name=drldven2x&public_id=FIOBOC___Premium_quality_affordable_price._Fioboc_dni6xp" title="Fioboc — website showcase" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" playsinline allowfullscreen></iframe>
+        </div>
+        <div class="video-info">
+          <span>WEBSITE SHOWCASE</span>
+          <h3>Fioboc — Premium Quality Store</h3>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="video-card anim-fade-up delay-4">
+        <div class="video-frame">
+          <iframe src="https://player.cloudinary.com/embed/?cloud_name=drldven2x&public_id=Home___My_Site_1_-_Google_Chrome_2026-06-11_07-20-45_fbgo4f" title="Website walkthrough 01" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" playsinline allowfullscreen></iframe>
+        </div>
+        <div class="video-info">
+          <span>WALKTHROUGH</span>
+          <h3>Store Walkthrough 01</h3>
+        </div>
+      </article>
+
+      <!-- 4 -->
+      <article class="video-card anim-fade-up delay-4">
+        <div class="video-frame">
+          <iframe src="https://player.cloudinary.com/embed/?cloud_name=drldven2x&public_id=dc24holzzj576e1nlnql_ext1ez" title="Website walkthrough 02" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" playsinline allowfullscreen></iframe>
+        </div>
+        <div class="video-info">
+          <span>WALKTHROUGH</span>
+          <h3>Store Walkthrough 02</h3>
+        </div>
+      </article>
+
+      <!-- 5 -->
+      <article class="video-card anim-fade-up delay-5">
+        <div class="video-frame">
+          <iframe src="https://player.cloudinary.com/embed/?cloud_name=drldven2x&public_id=hero-animation-2026-1200x900_ih44qp" title="Motion / hero visual" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" playsinline allowfullscreen></iframe>
+        </div>
+        <div class="video-info">
+          <span>MOTION DESIGN</span>
+          <h3>Hero Motion Animation</h3>
+        </div>
+      </article>
+
+      <!-- 6 -->
+      <article class="video-card anim-fade-up delay-5">
+        <div class="video-frame">
+          <iframe src="https://player.cloudinary.com/embed/?cloud_name=drldven2x&public_id=ntzdrhvymqrntmhjyxqu_a6twdr" title="Project video 04" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" playsinline allowfullscreen></iframe>
+        </div>
+        <div class="video-info">
+          <span>PROJECT SHOWCASE</span>
+          <h3>Brand Motion 04</h3>
+        </div>
+      </article>
+
+      <!-- 7 -->
+      <article class="video-card anim-fade-up delay-6">
+        <div class="video-frame">
+          <iframe src="https://player.cloudinary.com/embed/?cloud_name=drldven2x&public_id=mwat8mfnsxas3w5ix3jz_xet7uh" title="Project video 05" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" playsinline allowfullscreen></iframe>
+        </div>
+        <div class="video-info">
+          <span>PROJECT SHOWCASE</span>
+          <h3>Product Motion 05</h3>
+        </div>
+      </article>
+
+      <!-- 8 -->
+      <article class="video-card anim-fade-up delay-6">
+        <div class="video-frame">
+          <iframe src="https://player.cloudinary.com/embed/?cloud_name=drldven2x&public_id=yevtfsvpqbsbphv4dsl1_sphw1g" title="Project video 06" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" playsinline allowfullscreen></iframe>
+        </div>
+        <div class="video-info">
+          <span>PROJECT SHOWCASE</span>
+          <h3>Interactive Experience 06</h3>
+        </div>
+      </article>
+
+      <!-- 9 -->
+      <article class="video-card anim-fade-up delay-7">
+        <div class="video-frame">
+          <iframe src="https://player.cloudinary.com/embed/?cloud_name=drldven2x&public_id=featured-testimonial-karen-guzak_koc44e" title="Customer testimonial video" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" playsinline allowfullscreen></iframe>
+        </div>
+        <div class="video-info">
+          <span>TESTIMONIAL</span>
+          <h3>Karen Guzak — Client Feedback</h3>
+        </div>
+      </article>
+
+      <!-- 10 -->
+      <article class="video-card anim-fade-up delay-7">
+        <div class="video-frame">
+          <iframe src="https://player.cloudinary.com/embed/?cloud_name=drldven2x&public_id=Maison_Close___Official_website_-_High-end_lingerie_Maison_Close_-_EU_1_kdtpit" title="Maison Close — alternate cut" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" playsinline allowfullscreen></iframe>
+        </div>
+        <div class="video-info">
+          <span>ALTERNATE CUT</span>
+          <h3>Maison Close — Alt Edit</h3>
+        </div>
+      </article>
+
+      <!-- 11 -->
+      <article class="video-card anim-fade-up delay-8">
+        <div class="video-frame">
+          <iframe src="https://player.cloudinary.com/embed/?cloud_name=drldven2x&public_id=me_yd8zyt" title="Founder video" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" playsinline allowfullscreen></iframe>
+        </div>
+        <div class="video-info">
+          <span>FOUNDER STORY</span>
+          <h3>Abolade Bayonle — Founder</h3>
+        </div>
+      </article>
+
     </section>
 
-    <section class="video-grid section-wrap">
-      <article class="video-card anim-fade-up delay-4">
-        <div class="video-frame"><iframe src="https://player.cloudinary.com/embed/?cloud_name=drldven2x&public_id=Maison_Close___Official_website_-_High-end_lingerie_Maison_Close_-_EU_1_kdjgq3" title="Maison Close — website showcase" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" playsinline allowfullscreen></iframe></div>
-        <h3>Maison Close — website showcase</h3>
-      </article>
-      <article class="video-card anim-fade-up delay-4">
-        <div class="video-frame"><iframe src="https://player.cloudinary.com/embed/?cloud_name=drldven2x&public_id=FIOBOC___Premium_quality_affordable_price._Fioboc_dni6xp" title="Fioboc — website showcase" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" playsinline allowfullscreen></iframe></div>
-        <h3>Fioboc — website showcase</h3>
-      </article>
-      <article class="video-card anim-fade-up delay-4">
-        <div class="video-frame"><iframe src="https://player.cloudinary.com/embed/?cloud_name=drldven2x&public_id=Home___My_Site_1_-_Google_Chrome_2026-06-11_07-20-45_fbgo4f" title="Website walkthrough 01" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" playsinline allowfullscreen></iframe></div>
-        <h3>Website walkthrough 01</h3>
-      </article>
-      <article class="video-card anim-fade-up delay-4">
-        <div class="video-frame"><iframe src="https://player.cloudinary.com/embed/?cloud_name=drldven2x&public_id=dc24holzzj576e1nlnql_ext1ez" title="Website walkthrough 02" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" playsinline allowfullscreen></iframe></div>
-        <h3>Website walkthrough 02</h3>
-      </article>
-      <article class="video-card anim-fade-up delay-5">
-        <div class="video-frame"><iframe src="https://player.cloudinary.com/embed/?cloud_name=drldven2x&public_id=hero-animation-2026-1200x900_ih44qp" title="Motion / hero visual" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" playsinline allowfullscreen></iframe></div>
-        <h3>Motion / hero visual</h3>
-      </article>
-      <article class="video-card anim-fade-up delay-5">
-        <div class="video-frame"><iframe src="https://player.cloudinary.com/embed/?cloud_name=drldven2x&public_id=ntzdrhvymqrntmhjyxqu_a6twdr" title="Project video 04" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" playsinline allowfullscreen></iframe></div>
-        <h3>Project video 04</h3>
-      </article>
-      <article class="video-card anim-fade-up delay-5">
-        <div class="video-frame"><iframe src="https://player.cloudinary.com/embed/?cloud_name=drldven2x&public_id=mwat8mfnsxas3w5ix3jz_xet7uh" title="Project video 05" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" playsinline allowfullscreen></iframe></div>
-        <h3>Project video 05</h3>
-      </article>
-      <article class="video-card anim-fade-up delay-5">
-        <div class="video-frame"><iframe src="https://player.cloudinary.com/embed/?cloud_name=drldven2x&public_id=yevtfsvpqbsbphv4dsl1_sphw1g" title="Project video 06" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" playsinline allowfullscreen></iframe></div>
-        <h3>Project video 06</h3>
-      </article>
-      <article class="video-card anim-fade-up delay-6">
-        <div class="video-frame"><iframe src="https://player.cloudinary.com/embed/?cloud_name=drldven2x&public_id=featured-testimonial-karen-guzak_koc44e" title="Customer testimonial video" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" playsinline allowfullscreen></iframe></div>
-        <h3>Customer testimonial video</h3>
-      </article>
-      <article class="video-card anim-fade-up delay-6">
-        <div class="video-frame"><iframe src="https://player.cloudinary.com/embed/?cloud_name=drldven2x&public_id=Maison_Close___Official_website_-_High-end_lingerie_Maison_Close_-_EU_1_kdtpit" title="Maison Close — alternate cut" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" playsinline allowfullscreen></iframe></div>
-        <h3>Maison Close — alternate cut</h3>
-      </article>
-      <article class="video-card anim-fade-up delay-6">
-        <div class="video-frame"><iframe src="https://player.cloudinary.com/embed/?cloud_name=drldven2x&public_id=me_yd8zyt" title="Founder video" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" playsinline allowfullscreen></iframe></div>
-        <h3>Founder video</h3>
-      </article>
-    </section>
-
-    <p class="section-wrap small-note">Video titles are descriptive labels based on the supplied file names. Client attribution, testimonial permissions and project context should be confirmed before public promotion.</p>
+    <!-- NOTE -->
+    <p class="showreel-note anim-fade-up delay-8">
+      Video titles are descriptive labels based on the supplied file names. Client attribution, testimonial permissions, and project context should be confirmed before public promotion.
+    </p>
   </main>
 
   <footer class="site-footer">
