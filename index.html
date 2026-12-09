@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="PRIMAL LUX is an independent ecommerce growth agency.">
   <title>Commerce, engineered for growth | PRIMAL LUX</title>
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/drldven2x/image/upload/w_32,h_32,c_fill,f_png/v1796743957/file_000000009b008210a8b362910a2060f0_ucezqp.png">
+  <link rel="apple-touch-icon" href="https://res.cloudinary.com/drldven2x/image/upload/w_180,h_180,c_fill,f_png/v1796743957/file_000000009b008210a8b362910a2060f0_ucezqp.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -17,15 +19,11 @@
 
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="PRIMAL LUX home">
-      <!-- NEW LOGO ADDED HERE -->
       <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796743957/file_000000009b008210a8b362910a2060f0_ucezqp.png" alt="PRIMAL LUX Logo" class="site-logo">
     </a>
-    
     <button class="menu-toggle" id="mobile-menu-btn" aria-label="Open navigation" aria-expanded="false">
-      <span></span>
-      <span></span>
+      <span></span><span></span>
     </button>
-    
     <nav class="main-nav" id="main-nav">
       <a href="index.html" class="nav-link active">Home</a>
       <a href="work.html" class="nav-link">Our Work</a>
@@ -211,24 +209,19 @@
       <span>© <span id="year"></span> PRIMAL LUX AGENCY</span>
     </div>
   </footer>
-  
+
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const menuBtn = document.getElementById("mobile-menu-btn");
       const mainNav = document.getElementById("main-nav");
-
       if (menuBtn && mainNav) {
         menuBtn.addEventListener("click", () => {
           mainNav.classList.toggle("open");
-          const isOpen = mainNav.classList.contains("open");
-          menuBtn.setAttribute("aria-expanded", isOpen);
+          menuBtn.setAttribute("aria-expanded", mainNav.classList.contains("open"));
         });
       }
-
       const yearSpan = document.getElementById("year");
-      if (yearSpan) {
-        yearSpan.textContent = new Date().getFullYear();
-      }
+      if (yearSpan) yearSpan.textContent = new Date().getFullYear();
     });
   </script>
 </body>
