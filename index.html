@@ -63,80 +63,85 @@
     .carousel-container:hover { animation-play-state: paused; }
     
     .carousel-card {
-      width: 320px;
-      height: 400px;
-      border-radius: 8px;
-      overflow: hidden;
-      position: relative;
-      flex-shrink: 0;
-      border: 1px solid var(--line);
-      cursor: pointer; /* Makes it clear it's clickable */
+      width: 320px; height: 400px; border-radius: 8px; overflow: hidden; position: relative; flex-shrink: 0; border: 1px solid var(--line); cursor: pointer;
     }
     .carousel-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
     .carousel-card:hover img { transform: scale(1.05); }
-    .carousel-card-info {
-      position: absolute; bottom: 0; left: 0; width: 100%;
-      padding: 20px;
-      background: linear-gradient(transparent, rgba(0,0,0,0.9));
-      z-index: 2;
-    }
+    .carousel-card-info { position: absolute; bottom: 0; left: 0; width: 100%; padding: 20px; background: linear-gradient(transparent, rgba(0,0,0,0.9)); z-index: 2; }
     .carousel-card-info span { font-size: 9px; color: var(--lime); letter-spacing: 0.1em; text-transform: uppercase; }
     .carousel-card-info h3 { font: 600 20px Manrope; color: var(--ink); margin-top: 5px; }
 
-    @keyframes slideSideways {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(calc(-50% - 10px)); }
-    }
+    @keyframes slideSideways { 0% { transform: translateX(0); } 100% { transform: translateX(calc(-50% - 10px)); } }
 
-    /* --- LIGHTBOX STYLES --- */
+    /* --- SPLIT-VIEW LIGHTBOX STYLES --- */
     .lightbox {
-      position: fixed;
-      top: 0; left: 0; width: 100vw; height: 100vh;
-      background: rgba(10, 12, 10, 0.95);
-      backdrop-filter: blur(10px);
-      z-index: 9999;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
+      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(10, 12, 10, 0.9); backdrop-filter: blur(12px);
+      z-index: 9999; display: flex; justify-content: center; align-items: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+      padding: 20px;
     }
-    .lightbox.active {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .lightbox-img {
-      max-width: 90%;
-      max-height: 90%;
-      object-fit: contain;
-      border-radius: 8px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    .lightbox.active { opacity: 1; pointer-events: auto; }
+    
+    .lightbox-content {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      width: 100%;
+      max-width: 1100px;
+      height: 80vh;
+      max-height: 700px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
       transform: scale(0.95);
       transition: transform 0.3s ease;
     }
-    .lightbox.active .lightbox-img {
-      transform: scale(1);
+    .lightbox.active .lightbox-content { transform: scale(1); }
+    
+    /* Image Side */
+    .lightbox-image-container {
+      background: #0a0a0a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      border-right: 1px solid var(--line);
     }
+    .lightbox-img {
+      width: 100%; height: 100%; object-fit: contain;
+    }
+    
+    /* Description Side */
+    .lightbox-details {
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+    .lightbox-details .eyebrow { margin-bottom: 15px; }
+    .lightbox-details h2 { font: 700 clamp(24px, 3vw, 36px) Manrope; letter-spacing: -0.03em; color: var(--ink); margin-bottom: 20px; }
+    .lightbox-details p { color: var(--muted); font-size: 16px; line-height: 1.7; margin-bottom: 30px; }
+    .lightbox-details .button { justify-self: start; align-self: flex-start; }
+    
     .lightbox-close {
-      position: absolute;
-      top: 30px;
-      right: 40px;
-      color: var(--ink);
-      font-size: 40px;
-      cursor: pointer;
-      line-height: 1;
-      transition: color 0.3s;
+      position: absolute; top: 20px; right: 20px;
+      color: var(--ink); font-size: 30px; cursor: pointer; line-height: 1;
+      transition: color 0.3s; z-index: 10;
     }
-    .lightbox-close:hover {
-      color: var(--lime);
-    }
+    .lightbox-close:hover { color: var(--lime); }
 
     @media (max-width: 900px) {
       .founder-bridge, .process-grid, .mini-services, .result-card, .lead-magnet, .awards-grid { grid-template-columns: 1fr; }
       .stats-bar { grid-template-columns: 1fr 1fr; }
       .lead-magnet { padding: 30px; }
       .carousel-card { width: 260px; height: 320px; }
+      
+      /* Mobile Lightbox */
+      .lightbox-content { grid-template-columns: 1fr; height: 90vh; }
+      .lightbox-image-container { height: 50%; border-right: none; border-bottom: 1px solid var(--line); }
+      .lightbox-details { padding: 30px; height: 50%; overflow-y: auto; }
     }
   </style>
 </head>
@@ -145,10 +150,20 @@
   <div class="glow-orb orb-top"></div>
   <div class="glow-orb orb-bottom"></div>
 
-  <!-- LIGHTBOX HTML -->
+  <!-- SPLIT-VIEW LIGHTBOX HTML -->
   <div class="lightbox" id="lightbox">
-    <span class="lightbox-close" id="lightbox-close">&times;</span>
-    <img src="" alt="Full size image" class="lightbox-img" id="lightbox-img">
+    <div class="lightbox-content">
+      <div class="lightbox-image-container">
+        <img src="" alt="Enlarged store view" class="lightbox-img" id="lightbox-img">
+      </div>
+      <div class="lightbox-details">
+        <span class="lightbox-close" id="lightbox-close">&times;</span>
+        <div class="eyebrow" id="lightbox-category">CONCEPT</div>
+        <h2 id="lightbox-title">Store Name</h2>
+        <p id="lightbox-desc">Description goes here.</p>
+        <a href="work.html" class="button button-lime">View Project <span>↗</span></a>
+      </div>
+    </div>
   </div>
 
   <header class="site-header">
@@ -274,101 +289,160 @@
       
       <div class="carousel-container">
         <!-- FIRST SET -->
-        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819232/football-shirt-store_bxw99t.png">
+        <div class="carousel-card" 
+             data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819232/football-shirt-store_bxw99t.png"
+             data-title="Football Shirt Store"
+             data-category="SPORTS APPAREL CONCEPT"
+             data-desc="A high-energy storefront designed for sports fans. Bold typography, dynamic product displays, and a clear path to customization drive immediate engagement.">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819187/football-shirt-store-sm_colhb6.png" alt="Football shirt store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Football Shirt Store</h3></div>
         </div>
-        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819237/camping-gear-store_hkrqrx.png">
+        
+        <div class="carousel-card" 
+             data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819237/camping-gear-store_hkrqrx.png"
+             data-title="Camping Gear"
+             data-category="OUTDOOR & ADVENTURE CONCEPT"
+             data-desc="A rugged, trust-building store for outdoor enthusiasts. Features gear comparison tables, weather-proof imagery, and mobile-first checkout for on-the-go purchases.">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819152/camping-gear-store-sm_kxzczk.png" alt="Camping gear store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Camping Gear</h3></div>
         </div>
-        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819224/coffee-store_kelas5.png">
+
+        <div class="carousel-card" 
+             data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819224/coffee-store_kelas5.png"
+             data-title="Artisan Coffee"
+             data-category="F&B SUBSCRIPTION CONCEPT"
+             data-desc="Warm, inviting, and built for subscription. This concept pairs rich product photography with a frictionless recurring-purchase flow to drive lifetime value.">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819188/coffee-store-sm_ra2nx2.png" alt="Coffee store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Artisan Coffee</h3></div>
         </div>
-        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819238/mens-health-store_syx8sn.png">
+
+        <div class="carousel-card" 
+             data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819238/mens-health-store_syx8sn.png"
+             data-title="Men's Health"
+             data-category="SUPPLEMENT & WELLNESS CONCEPT"
+             data-desc="A performance-focused store that prioritizes trust. Clear ingredient lists, before/after visuals, and clinical credibility are woven into every page.">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819189/mens-health-store-sm_agj6kp.png" alt="Men's health store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Men's Health</h3></div>
         </div>
-        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819224/physician-supplement-store_jb8tzg.png">
+
+        <div class="carousel-card" 
+             data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819224/physician-supplement-store_jb8tzg.png"
+             data-title="Physician Supplement"
+             data-category="MEDICAL-GRADE CONCEPT"
+             data-desc="A clinical, high-trust design for premium supplements. Emphasizes certifications, physician endorsements, and a seamless subscription refill system.">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819189/physician-supplement-store-sm_bwelzv.png" alt="Physician supplement store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Physician Supplement</h3></div>
         </div>
-        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819209/plant-supplement-store_dohz7e.png">
+
+        <div class="carousel-card" 
+             data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819209/plant-supplement-store_dohz7e.png"
+             data-title="Plant Supplement"
+             data-category="NATURAL WELLNESS CONCEPT"
+             data-desc="An earth-toned, organic storefront. Uses soft visuals and a botanical aesthetic to build a sense of purity, sustainability, and natural efficacy.">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819191/plant-supplement-store-sm_trkqnm.png" alt="Plant supplement store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Plant Supplement</h3></div>
         </div>
-        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819196/luxury-furniture-store_un9esd.png">
+
+        <div class="carousel-card" 
+             data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819196/luxury-furniture-store_un9esd.png"
+             data-title="Luxury Furniture"
+             data-category="HIGH-TICKET HOME CONCEPT"
+             data-desc="A minimalist, editorial-style store for high-end furniture. Uses large-format imagery, detailed material specs, and financing options to convert high-ticket buyers.">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819190/luxury-furniture-store-sm_bowono.png" alt="Luxury furniture store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Luxury Furniture</h3></div>
         </div>
-        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819230/snack-subscription-store_as0tw8.png">
+
+        <div class="carousel-card" 
+             data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819230/snack-subscription-store_as0tw8.png"
+             data-title="Snack Subscription"
+             data-category="D2C F&B CONCEPT"
+             data-desc="A playful, high-conversion store for monthly snack boxes. Gamified product discovery and a 1-click subscription flow make repeat purchases effortless.">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819189/snack-subscription-store-sm_afgl7e.png" alt="Snack subscription store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Snack Subscription</h3></div>
         </div>
-        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819205/sleepwear-store_vdrf6t.png">
+
+        <div class="carousel-card" 
+             data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819205/sleepwear-store_vdrf6t.png"
+             data-title="Sleepwear Store"
+             data-category="APPAREL COMFORT CONCEPT"
+             data-desc="A calming, soft-palette store for premium sleepwear. Focused on fabric feel, sizing confidence, and a soothing, bedtime-appropriate customer journey.">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819192/sleepwear-store-sm_gsjcjq.png" alt="Sleepwear store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Sleepwear Store</h3></div>
         </div>
-        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819216/fishing-raft-store_tx5q9n.png">
+
+        <div class="carousel-card" 
+             data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819216/fishing-raft-store_tx5q9n.png"
+             data-title="Fishing Raft"
+             data-category="SPECIALTY GEAR CONCEPT"
+             data-desc="A spec-heavy, technical storefront for serious anglers. Uses data tables, comparison widgets, and video content to build trust in a high-consideration purchase.">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819194/fishing-raft-store-sm_bxq2eg.png" alt="Fishing raft store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Fishing Raft</h3></div>
         </div>
-        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819233/fly-fishing-store_btfpx5.png">
+
+        <div class="carousel-card" 
+             data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819233/fly-fishing-store_btfpx5.png"
+             data-title="Fly Fishing"
+             data-category="NICHE OUTDOOR CONCEPT"
+             data-desc="An elegant storefront for a high-end niche. Rich lifestyle photography, curated gear kits, and expert-led content help justify premium price points.">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819233/fly-fishing-store_btfpx5.png" alt="Fly fishing store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Fly Fishing</h3></div>
         </div>
-        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819199/home-care-store_ynsbjd.png">
+
+        <div class="carousel-card" 
+             data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819199/home-care-store_ynsbjd.png"
+             data-title="Home Care"
+             data-category="HOUSEHOLD ESSENTIALS CONCEPT"
+             data-desc="A clean, refill-focused store for modern home care. Designed around sustainability with a subscription model and refillable packaging options.">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819198/home-care-store-sm_ppxalt.png" alt="Home care store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Home Care</h3></div>
         </div>
 
-        <!-- SECOND SET (DUPLICATE FOR INFINITE LOOP) -->
-        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819232/football-shirt-store_bxw99t.png">
+        <!-- SECOND SET (DUPLICATE FOR LOOP) -->
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819232/football-shirt-store_bxw99t.png" data-title="Football Shirt Store" data-category="SPORTS APPAREL CONCEPT" data-desc="A high-energy storefront designed for sports fans. Bold typography, dynamic product displays, and a clear path to customization drive immediate engagement.">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819187/football-shirt-store-sm_colhb6.png" alt="Football shirt store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Football Shirt Store</h3></div>
         </div>
-        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819237/camping-gear-store_hkrqrx.png">
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819237/camping-gear-store_hkrqrx.png" data-title="Camping Gear" data-category="OUTDOOR & ADVENTURE CONCEPT" data-desc="A rugged, trust-building store for outdoor enthusiasts. Features gear comparison tables, weather-proof imagery, and mobile-first checkout for on-the-go purchases.">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819152/camping-gear-store-sm_kxzczk.png" alt="Camping gear store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Camping Gear</h3></div>
         </div>
-        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819224/coffee-store_kelas5.png">
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819224/coffee-store_kelas5.png" data-title="Artisan Coffee" data-category="F&B SUBSCRIPTION CONCEPT" data-desc="Warm, inviting, and built for subscription. This concept pairs rich product photography with a frictionless recurring-purchase flow to drive lifetime value.">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819188/coffee-store-sm_ra2nx2.png" alt="Coffee store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Artisan Coffee</h3></div>
         </div>
-        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819238/mens-health-store_syx8sn.png">
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819238/mens-health-store_syx8sn.png" data-title="Men's Health" data-category="SUPPLEMENT & WELLNESS CONCEPT" data-desc="A performance-focused store that prioritizes trust. Clear ingredient lists, before/after visuals, and clinical credibility are woven into every page.">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819189/mens-health-store-sm_agj6kp.png" alt="Men's health store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Men's Health</h3></div>
         </div>
-        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819224/physician-supplement-store_jb8tzg.png">
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819224/physician-supplement-store_jb8tzg.png" data-title="Physician Supplement" data-category="MEDICAL-GRADE CONCEPT" data-desc="A clinical, high-trust design for premium supplements. Emphasizes certifications, physician endorsements, and a seamless subscription refill system.">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819189/physician-supplement-store-sm_bwelzv.png" alt="Physician supplement store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Physician Supplement</h3></div>
         </div>
-        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819209/plant-supplement-store_dohz7e.png">
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819209/plant-supplement-store_dohz7e.png" data-title="Plant Supplement" data-category="NATURAL WELLNESS CONCEPT" data-desc="An earth-toned, organic storefront. Uses soft visuals and a botanical aesthetic to build a sense of purity, sustainability, and natural efficacy.">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819191/plant-supplement-store-sm_trkqnm.png" alt="Plant supplement store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Plant Supplement</h3></div>
         </div>
-        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819196/luxury-furniture-store_un9esd.png">
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819196/luxury-furniture-store_un9esd.png" data-title="Luxury Furniture" data-category="HIGH-TICKET HOME CONCEPT" data-desc="A minimalist, editorial-style store for high-end furniture. Uses large-format imagery, detailed material specs, and financing options to convert high-ticket buyers.">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819190/luxury-furniture-store-sm_bowono.png" alt="Luxury furniture store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Luxury Furniture</h3></div>
         </div>
-        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819230/snack-subscription-store_as0tw8.png">
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819230/snack-subscription-store_as0tw8.png" data-title="Snack Subscription" data-category="D2C F&B CONCEPT" data-desc="A playful, high-conversion store for monthly snack boxes. Gamified product discovery and a 1-click subscription flow make repeat purchases effortless.">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819189/snack-subscription-store-sm_afgl7e.png" alt="Snack subscription store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Snack Subscription</h3></div>
         </div>
-        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819205/sleepwear-store_vdrf6t.png">
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819205/sleepwear-store_vdrf6t.png" data-title="Sleepwear Store" data-category="APPAREL COMFORT CONCEPT" data-desc="A calming, soft-palette store for premium sleepwear. Focused on fabric feel, sizing confidence, and a soothing, bedtime-appropriate customer journey.">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819192/sleepwear-store-sm_gsjcjq.png" alt="Sleepwear store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Sleepwear Store</h3></div>
         </div>
-        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819216/fishing-raft-store_tx5q9n.png">
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819216/fishing-raft-store_tx5q9n.png" data-title="Fishing Raft" data-category="SPECIALTY GEAR CONCEPT" data-desc="A spec-heavy, technical storefront for serious anglers. Uses data tables, comparison widgets, and video content to build trust in a high-consideration purchase.">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819194/fishing-raft-store-sm_bxq2eg.png" alt="Fishing raft store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Fishing Raft</h3></div>
         </div>
-        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819233/fly-fishing-store_btfpx5.png">
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819233/fly-fishing-store_btfpx5.png" data-title="Fly Fishing" data-category="NICHE OUTDOOR CONCEPT" data-desc="An elegant storefront for a high-end niche. Rich lifestyle photography, curated gear kits, and expert-led content help justify premium price points.">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819233/fly-fishing-store_btfpx5.png" alt="Fly fishing store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Fly Fishing</h3></div>
         </div>
-        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819199/home-care-store_ynsbjd.png">
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819199/home-care-store_ynsbjd.png" data-title="Home Care" data-category="HOUSEHOLD ESSENTIALS CONCEPT" data-desc="A clean, refill-focused store for modern home care. Designed around sustainability with a subscription model and refillable packaging options.">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819198/home-care-store-sm_ppxalt.png" alt="Home care store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Home Care</h3></div>
         </div>
@@ -663,7 +737,6 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      // Mobile Menu
       const menuBtn = document.getElementById("mobile-menu-btn");
       const mainNav = document.getElementById("main-nav");
       if (menuBtn && mainNav) {
@@ -673,53 +746,51 @@
         });
       }
       
-      // Footer Year
       const yearSpan = document.getElementById("year");
       if (yearSpan) yearSpan.textContent = new Date().getFullYear();
 
-      // --- LIGHTBOX LOGIC ---
+      // --- SPLIT-VIEW LIGHTBOX LOGIC ---
       const lightbox = document.getElementById("lightbox");
       const lightboxImg = document.getElementById("lightbox-img");
+      const lightboxTitle = document.getElementById("lightbox-title");
+      const lightboxCategory = document.getElementById("lightbox-category");
+      const lightboxDesc = document.getElementById("lightbox-desc");
       const lightboxClose = document.getElementById("lightbox-close");
       const carouselCards = document.querySelectorAll(".carousel-card");
 
       // Open Lightbox
       carouselCards.forEach(card => {
         card.addEventListener("click", () => {
-          const fullImgUrl = card.getAttribute("data-fullimg");
-          if (fullImgUrl) {
-            lightboxImg.src = fullImgUrl;
+          const imgUrl = card.getAttribute("data-fullimg");
+          const title = card.getAttribute("data-title");
+          const category = card.getAttribute("data-category");
+          const desc = card.getAttribute("data-desc");
+
+          if (imgUrl) {
+            lightboxImg.src = imgUrl;
+            lightboxTitle.textContent = title;
+            lightboxCategory.textContent = category;
+            lightboxDesc.textContent = desc;
+            
             lightbox.classList.add("active");
-            // Pause the carousel scrolling while lightbox is open
             document.querySelector('.carousel-container').style.animationPlayState = 'paused';
           }
         });
       });
 
-      // Close Lightbox functions
+      // Close Lightbox
       const closeLightbox = () => {
         lightbox.classList.remove("active");
-        // Resume carousel scrolling
         document.querySelector('.carousel-container').style.animationPlayState = 'running';
-        // Clear src after fade out to prevent flash
         setTimeout(() => { lightboxImg.src = ""; }, 300);
       };
 
-      // Close on X button
       lightboxClose.addEventListener("click", closeLightbox);
-
-      // Close on clicking the dark background
       lightbox.addEventListener("click", (e) => {
-        if (e.target === lightbox) {
-          closeLightbox();
-        }
+        if (e.target === lightbox) closeLightbox();
       });
-
-      // Close on Escape key
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && lightbox.classList.contains("active")) {
-          closeLightbox();
-        }
+        if (e.key === "Escape" && lightbox.classList.contains("active")) closeLightbox();
       });
     });
   </script>
