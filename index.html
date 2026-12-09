@@ -54,17 +54,12 @@
     .final-cta h2 { font: 800 clamp(40px, 6vw, 70px) Manrope; letter-spacing: -0.05em; margin-bottom: 20px; }
     .final-cta .button { background: #151810; color: var(--lime); margin-top: 20px; }
 
-    /* --- NEW CAROUSEL STYLES --- */
+    /* --- CAROUSEL STYLES --- */
     .carousel-section { padding: 100px 0; overflow: hidden; position: relative; border-bottom: 1px solid var(--line); }
     .carousel-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; width: min(1200px, calc(100% - 9vw)); margin-inline: auto; }
     .carousel-header h2 { font: 700 clamp(32px, 4vw, 48px) Manrope; letter-spacing: -0.03em; color: var(--ink); margin: 0; }
     
-    .carousel-container {
-      display: flex;
-      gap: 20px;
-      width: max-content;
-      animation: slideSideways 40s linear infinite;
-    }
+    .carousel-container { display: flex; gap: 20px; width: max-content; animation: slideSideways 40s linear infinite; }
     .carousel-container:hover { animation-play-state: paused; }
     
     .carousel-card {
@@ -75,17 +70,12 @@
       position: relative;
       flex-shrink: 0;
       border: 1px solid var(--line);
+      cursor: pointer; /* Makes it clear it's clickable */
     }
-    .carousel-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-    }
+    .carousel-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
     .carousel-card:hover img { transform: scale(1.05); }
     .carousel-card-info {
-      position: absolute;
-      bottom: 0; left: 0; width: 100%;
+      position: absolute; bottom: 0; left: 0; width: 100%;
       padding: 20px;
       background: linear-gradient(transparent, rgba(0,0,0,0.9));
       z-index: 2;
@@ -95,7 +85,51 @@
 
     @keyframes slideSideways {
       0% { transform: translateX(0); }
-      100% { transform: translateX(calc(-50% - 10px)); } /* Moves half the width plus half a gap to loop perfectly */
+      100% { transform: translateX(calc(-50% - 10px)); }
+    }
+
+    /* --- LIGHTBOX STYLES --- */
+    .lightbox {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(10, 12, 10, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 9999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .lightbox.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .lightbox-img {
+      max-width: 90%;
+      max-height: 90%;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      transform: scale(0.95);
+      transition: transform 0.3s ease;
+    }
+    .lightbox.active .lightbox-img {
+      transform: scale(1);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 30px;
+      right: 40px;
+      color: var(--ink);
+      font-size: 40px;
+      cursor: pointer;
+      line-height: 1;
+      transition: color 0.3s;
+    }
+    .lightbox-close:hover {
+      color: var(--lime);
     }
 
     @media (max-width: 900px) {
@@ -110,6 +144,12 @@
   <div class="bg-grid"></div>
   <div class="glow-orb orb-top"></div>
   <div class="glow-orb orb-bottom"></div>
+
+  <!-- LIGHTBOX HTML -->
+  <div class="lightbox" id="lightbox">
+    <span class="lightbox-close" id="lightbox-close">&times;</span>
+    <img src="" alt="Full size image" class="lightbox-img" id="lightbox-img">
+  </div>
 
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="PRIMAL LUX home">
@@ -222,7 +262,7 @@
       </div>
     </section>
 
-    <!-- NEW SLIDING CAROUSEL -->
+    <!-- SLIDING CAROUSEL -->
     <section class="carousel-section">
       <div class="carousel-header anim-fade-up">
         <div>
@@ -233,102 +273,102 @@
       </div>
       
       <div class="carousel-container">
-        <!-- First set of images -->
-        <div class="carousel-card">
+        <!-- FIRST SET -->
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819232/football-shirt-store_bxw99t.png">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819187/football-shirt-store-sm_colhb6.png" alt="Football shirt store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Football Shirt Store</h3></div>
         </div>
-        <div class="carousel-card">
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819237/camping-gear-store_hkrqrx.png">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819152/camping-gear-store-sm_kxzczk.png" alt="Camping gear store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Camping Gear</h3></div>
         </div>
-        <div class="carousel-card">
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819224/coffee-store_kelas5.png">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819188/coffee-store-sm_ra2nx2.png" alt="Coffee store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Artisan Coffee</h3></div>
         </div>
-        <div class="carousel-card">
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819238/mens-health-store_syx8sn.png">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819189/mens-health-store-sm_agj6kp.png" alt="Men's health store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Men's Health</h3></div>
         </div>
-        <div class="carousel-card">
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819224/physician-supplement-store_jb8tzg.png">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819189/physician-supplement-store-sm_bwelzv.png" alt="Physician supplement store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Physician Supplement</h3></div>
         </div>
-        <div class="carousel-card">
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819209/plant-supplement-store_dohz7e.png">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819191/plant-supplement-store-sm_trkqnm.png" alt="Plant supplement store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Plant Supplement</h3></div>
         </div>
-        <div class="carousel-card">
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819196/luxury-furniture-store_un9esd.png">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819190/luxury-furniture-store-sm_bowono.png" alt="Luxury furniture store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Luxury Furniture</h3></div>
         </div>
-        <div class="carousel-card">
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819230/snack-subscription-store_as0tw8.png">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819189/snack-subscription-store-sm_afgl7e.png" alt="Snack subscription store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Snack Subscription</h3></div>
         </div>
-        <div class="carousel-card">
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819205/sleepwear-store_vdrf6t.png">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819192/sleepwear-store-sm_gsjcjq.png" alt="Sleepwear store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Sleepwear Store</h3></div>
         </div>
-        <div class="carousel-card">
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819216/fishing-raft-store_tx5q9n.png">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819194/fishing-raft-store-sm_bxq2eg.png" alt="Fishing raft store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Fishing Raft</h3></div>
         </div>
-        <div class="carousel-card">
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819233/fly-fishing-store_btfpx5.png">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819233/fly-fishing-store_btfpx5.png" alt="Fly fishing store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Fly Fishing</h3></div>
         </div>
-        <div class="carousel-card">
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819199/home-care-store_ynsbjd.png">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819198/home-care-store-sm_ppxalt.png" alt="Home care store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Home Care</h3></div>
         </div>
 
-        <!-- Duplicate set for infinite loop -->
-        <div class="carousel-card">
+        <!-- SECOND SET (DUPLICATE FOR INFINITE LOOP) -->
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819232/football-shirt-store_bxw99t.png">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819187/football-shirt-store-sm_colhb6.png" alt="Football shirt store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Football Shirt Store</h3></div>
         </div>
-        <div class="carousel-card">
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819237/camping-gear-store_hkrqrx.png">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819152/camping-gear-store-sm_kxzczk.png" alt="Camping gear store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Camping Gear</h3></div>
         </div>
-        <div class="carousel-card">
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819224/coffee-store_kelas5.png">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819188/coffee-store-sm_ra2nx2.png" alt="Coffee store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Artisan Coffee</h3></div>
         </div>
-        <div class="carousel-card">
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819238/mens-health-store_syx8sn.png">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819189/mens-health-store-sm_agj6kp.png" alt="Men's health store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Men's Health</h3></div>
         </div>
-        <div class="carousel-card">
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819224/physician-supplement-store_jb8tzg.png">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819189/physician-supplement-store-sm_bwelzv.png" alt="Physician supplement store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Physician Supplement</h3></div>
         </div>
-        <div class="carousel-card">
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819209/plant-supplement-store_dohz7e.png">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819191/plant-supplement-store-sm_trkqnm.png" alt="Plant supplement store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Plant Supplement</h3></div>
         </div>
-        <div class="carousel-card">
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819196/luxury-furniture-store_un9esd.png">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819190/luxury-furniture-store-sm_bowono.png" alt="Luxury furniture store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Luxury Furniture</h3></div>
         </div>
-        <div class="carousel-card">
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819230/snack-subscription-store_as0tw8.png">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819189/snack-subscription-store-sm_afgl7e.png" alt="Snack subscription store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Snack Subscription</h3></div>
         </div>
-        <div class="carousel-card">
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819205/sleepwear-store_vdrf6t.png">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819192/sleepwear-store-sm_gsjcjq.png" alt="Sleepwear store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Sleepwear Store</h3></div>
         </div>
-        <div class="carousel-card">
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819216/fishing-raft-store_tx5q9n.png">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819194/fishing-raft-store-sm_bxq2eg.png" alt="Fishing raft store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Fishing Raft</h3></div>
         </div>
-        <div class="carousel-card">
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819233/fly-fishing-store_btfpx5.png">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819233/fly-fishing-store_btfpx5.png" alt="Fly fishing store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Fly Fishing</h3></div>
         </div>
-        <div class="carousel-card">
+        <div class="carousel-card" data-fullimg="https://res.cloudinary.com/drldven2x/image/upload/v1796819199/home-care-store_ynsbjd.png">
           <img src="https://res.cloudinary.com/drldven2x/image/upload/v1796819198/home-care-store-sm_ppxalt.png" alt="Home care store">
           <div class="carousel-card-info"><span>CONCEPT</span><h3>Home Care</h3></div>
         </div>
@@ -623,6 +663,7 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
+      // Mobile Menu
       const menuBtn = document.getElementById("mobile-menu-btn");
       const mainNav = document.getElementById("main-nav");
       if (menuBtn && mainNav) {
@@ -631,8 +672,55 @@
           menuBtn.setAttribute("aria-expanded", mainNav.classList.contains("open"));
         });
       }
+      
+      // Footer Year
       const yearSpan = document.getElementById("year");
       if (yearSpan) yearSpan.textContent = new Date().getFullYear();
+
+      // --- LIGHTBOX LOGIC ---
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+      const lightboxClose = document.getElementById("lightbox-close");
+      const carouselCards = document.querySelectorAll(".carousel-card");
+
+      // Open Lightbox
+      carouselCards.forEach(card => {
+        card.addEventListener("click", () => {
+          const fullImgUrl = card.getAttribute("data-fullimg");
+          if (fullImgUrl) {
+            lightboxImg.src = fullImgUrl;
+            lightbox.classList.add("active");
+            // Pause the carousel scrolling while lightbox is open
+            document.querySelector('.carousel-container').style.animationPlayState = 'paused';
+          }
+        });
+      });
+
+      // Close Lightbox functions
+      const closeLightbox = () => {
+        lightbox.classList.remove("active");
+        // Resume carousel scrolling
+        document.querySelector('.carousel-container').style.animationPlayState = 'running';
+        // Clear src after fade out to prevent flash
+        setTimeout(() => { lightboxImg.src = ""; }, 300);
+      };
+
+      // Close on X button
+      lightboxClose.addEventListener("click", closeLightbox);
+
+      // Close on clicking the dark background
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) {
+          closeLightbox();
+        }
+      });
+
+      // Close on Escape key
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lightbox.classList.contains("active")) {
+          closeLightbox();
+        }
+      });
     });
   </script>
 </body>
