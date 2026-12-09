@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Meet PRIMAL LUX and learn about the agency's approach to ecommerce growth.">
   <title>About PRIMAL LUX | PRIMAL LUX</title>
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/drldven2x/image/upload/w_32,h_32,c_fill,f_png/v1796743957/file_000000009b008210a8b362910a2060f0_ucezqp.png">
+  <link rel="apple-touch-icon" href="https://res.cloudinary.com/drldven2x/image/upload/w_180,h_180,c_fill,f_png/v1796743957/file_000000009b008210a8b362910a2060f0_ucezqp.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -17,7 +19,6 @@
     .story-block h3 em { font-family: var(--serif); color: var(--lime); font-style: italic; font-weight: 400; }
     .story-block p { font-size: 18px; line-height: 1.8; color: #b5b8ae; margin-bottom: 20px; }
     .story-block p strong { color: var(--ink); font-weight: 600; }
-    
     .founder-quote { border-left: 2px solid var(--lime); padding-left: 30px; margin: 50px 0; font: 400 clamp(24px, 3vw, 32px)/1.4 var(--serif); color: var(--ink); font-style: italic; }
     .founder-quote span { display: block; font-family: "DM Sans", sans-serif; font-size: 12px; font-style: normal; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 20px; }
   </style>
@@ -67,7 +68,6 @@
     </section>
 
     <section class="about-story section-wrap">
-      
       <div class="story-block anim-fade-up delay-4">
         <div class="eyebrow">OUR STORY</div>
         <h3>From frustration to <em>formula.</em></h3>
@@ -75,24 +75,20 @@
         <p>What we found was a pattern: <strong>Growth doesn't happen by accident.</strong> It happens when strategy, design, technical SEO, and marketing stop working in silos and start operating as one unified system.</p>
         <p>PRIMAL LUX was built to be that system. We are the bridge between a brand's vision and its customer's reality.</p>
       </div>
-
       <div class="founder-quote anim-fade-up delay-4">
         "Most agencies sell you a service. We diagnose the real constraint, fix the actual bottleneck, and build the system that lets your store scale without you holding it together with tape."
         <span>— Abolade Bayonle</span>
       </div>
-
       <div class="story-block anim-fade-up delay-5">
         <div class="eyebrow">OUR VISION</div>
         <h3>A world where great products <em>never</em> get lost.</h3>
         <p>Our vision is simple: to make ecommerce effortless for the ambitious brands that deserve to be discovered. We want to close the gap between what a brand offers and how it is experienced online. When that gap closes, trust is built, revenue follows, and the brand becomes unforgettable.</p>
       </div>
-
       <div class="story-block anim-fade-up delay-5">
         <div class="eyebrow">OUR MISSION</div>
         <h3>Engineer growth, not <em>hype.</em></h3>
         <p>We are not here to sell you a checklist of services or a shiny new redesign that looks good but does nothing. Our mission is to engineer the mechanics of your growth—fixing the technical foundations, sharpening the customer journey, and building the marketing engine that converts attention into lasting customer value.</p>
       </div>
-
     </section>
 
     <section class="values section-wrap">
@@ -131,7 +127,6 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      // Mobile Menu
       const menuBtn = document.getElementById("mobile-menu-btn");
       const mainNav = document.getElementById("main-nav");
       if (menuBtn && mainNav) {
@@ -140,11 +135,8 @@
           menuBtn.setAttribute("aria-expanded", mainNav.classList.contains("open"));
         });
       }
-      // Footer Year
       const yearSpan = document.getElementById("year");
-      if (yearSpan) {
-        yearSpan.textContent = new Date().getFullYear();
-      }
+      if (yearSpan) yearSpan.textContent = new Date().getFullYear();
     });
   </script>
 </body>
