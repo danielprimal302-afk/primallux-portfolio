@@ -13,12 +13,13 @@
   <link rel="stylesheet" href="styles.css">
   
   <style>
-    /* Page-specific expansions for the new long-form layout */
-    .brand-logos { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; opacity: 0.5; padding: 40px 0; border-bottom: 1px solid var(--line); }
+    /* New long-form layout styles */
+    .brand-logos { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; opacity: 0.4; padding: 40px 0; border-bottom: 1px solid var(--line); border-top: 1px solid var(--line); margin: 40px 0; }
     .brand-logos span { font-family: Manrope, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.05em; color: var(--ink); }
     
     .founder-bridge { display: grid; grid-template-columns: 1.2fr .8fr; gap: 60px; align-items: center; padding: 100px 0; border-bottom: 1px solid var(--line); }
-    .founder-bridge h2 { font: 700 clamp(32px, 5vw, 56px)/1.1 Manrope; letter-spacing: -0.04em; margin-bottom: 20px; }
+    .founder-bridge h2 { font: 700 clamp(32px, 5vw, 56px)/1.1 Manrope; letter-spacing: -0.04em; margin-bottom: 20px; color: var(--ink); }
+    .founder-bridge h2 em { font-family: var(--serif); font-weight: 400; color: var(--lime); }
     .founder-card { background: var(--panel); border: 1px solid var(--line); padding: 40px; border-radius: 8px; }
     .founder-card h4 { color: var(--lime); font-size: 14px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.1em; }
     
@@ -29,38 +30,33 @@
     .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; padding-bottom: 100px; }
     .process-card { background: var(--panel); border: 1px solid var(--line); padding: 40px; border-radius: 8px; }
     .process-card span { display: block; color: var(--lime); font-weight: 700; margin-bottom: 20px; letter-spacing: 0.1em; }
-    .process-card h3 { font: 700 24px Manrope; margin-bottom: 15px; }
+    .process-card h3 { font: 700 24px Manrope; margin-bottom: 15px; color: var(--ink); }
     .process-card p { color: var(--muted); font-size: 14px; line-height: 1.6; }
     
-    .mini-services { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; padding-bottom: 100px; }
+    .mini-services { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; padding-bottom: 60px; }
     .mini-service-item { border-bottom: 1px solid var(--line); padding: 20px 0; display: flex; justify-content: space-between; align-items: center; }
-    .mini-service-item h3 { font: 600 18px Manrope; }
+    .mini-service-item h3 { font: 600 18px Manrope; color: var(--ink); }
     .mini-service-item span { color: var(--lime); }
     
     .results-section { background: #1a1f18; border-radius: 12px; padding: 60px; margin-bottom: 100px; border: 1px solid rgba(200,241,105,0.2); }
-    .results-section h2 { font: 700 clamp(30px, 4vw, 48px) Manrope; letter-spacing: -0.03em; margin-bottom: 20px; }
+    .results-section h2 { font: 700 clamp(30px, 4vw, 48px) Manrope; letter-spacing: -0.03em; margin-bottom: 20px; color: var(--ink); }
     .result-card { background: #111; border: 1px solid var(--line); padding: 30px; border-radius: 8px; margin-top: 30px; display: grid; grid-template-columns: 1fr 2fr; gap: 30px; align-items: center; }
     .result-card .big-number { font: 800 60px Manrope; color: var(--lime); line-height: 1; }
-    
-    .testimonial-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-bottom: 100px; }
-    .testimonial-card { background: var(--panel); border: 1px solid var(--line); padding: 40px; border-radius: 8px; position: relative; }
-    .testimonial-card p { font-size: 16px; font-style: italic; margin-bottom: 20px; color: var(--ink); line-height: 1.6; }
-    .testimonial-author { display: flex; align-items: center; gap: 15px; }
-    .testimonial-author img { width: 40px; height: 40px; border-radius: 50%; }
+    .result-card h3 { color: var(--ink); }
     
     .lead-magnet { background: var(--panel); border: 1px solid var(--line); padding: 60px; border-radius: 12px; margin-bottom: 100px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
     
     .timeline { padding-bottom: 100px; }
     .timeline-item { display: grid; grid-template-columns: 100px 1fr; gap: 30px; padding: 30px 0; border-bottom: 1px solid var(--line); }
     .timeline-year { font: 800 24px Manrope; color: var(--lime); }
+    .timeline-item h3 { color: var(--ink); }
     
     .awards-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding-bottom: 100px; }
     .award-card { background: var(--panel); border: 1px solid var(--line); padding: 20px; text-align: center; border-radius: 8px; }
-    .award-card img { height: 60px; width: auto; margin: 0 auto 15px auto; object-fit: contain; }
     
     .faq-section { padding-bottom: 100px; max-width: 800px; margin: 0 auto; }
     .faq-item { border-bottom: 1px solid var(--line); padding: 25px 0; }
-    .faq-item h3 { font: 600 18px Manrope; margin-bottom: 10px; display: flex; justify-content: space-between; }
+    .faq-item h3 { font: 600 18px Manrope; margin-bottom: 10px; display: flex; justify-content: space-between; color: var(--ink); }
     .faq-item h3::after { content: '+'; color: var(--lime); }
     .faq-item p { color: var(--muted); font-size: 14px; }
     
@@ -69,8 +65,9 @@
     .final-cta .button { background: #151810; color: var(--lime); margin-top: 20px; }
 
     @media (max-width: 900px) {
-      .founder-bridge, .process-grid, .mini-services, .result-card, .testimonial-grid, .lead-magnet, .awards-grid { grid-template-columns: 1fr; }
+      .founder-bridge, .process-grid, .mini-services, .result-card, .lead-magnet, .awards-grid { grid-template-columns: 1fr; }
       .stats-bar { grid-template-columns: 1fr 1fr; }
+      .lead-magnet { padding: 30px; }
     }
   </style>
 </head>
@@ -99,7 +96,7 @@
   </header>
 
   <main>
-    <!-- HERO SECTION -->
+    <!-- 1. ORIGINAL HERO -->
     <section class="hero section-wrap">
       <div class="hero-kicker anim-fade-up delay-1">
         <span class="pulse-dot"></span> INDEPENDENT ECOMMERCE GROWTH AGENCY <span class="hero-index">01 / 07</span>
@@ -115,6 +112,7 @@
           </div>
         </div>
         
+        <!-- Original Video -->
         <div class="hero-art anim-scale-in delay-5">
           <div class="video-frame-wrapper">
             <iframe src="https://player.cloudinary.com/embed/?cloud_name=drldven2x&public_id=Maison_Close___Official_website_-_High-end_lingerie_Maison_Close_-_EU_1_kdtpit" title="Maison Close Website Demo" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" playsinline allowfullscreen></iframe>
@@ -130,8 +128,8 @@
       </div>
     </section>
 
-    <!-- BRAND LOGOS (Trust Signals) -->
-    <section class="section-wrap anim-fade-up delay-6">
+    <!-- 2. BRAND LOGOS -->
+    <section class="section-wrap anim-fade-up">
       <div class="brand-logos">
         <span>MAISON CLOSE</span>
         <span>FIOBOC</span>
@@ -141,7 +139,7 @@
       </div>
     </section>
 
-    <!-- TICKER -->
+    <!-- 3. ORIGINAL TICKER -->
     <section class="ticker">
       <div class="ticker-track">
         <span>ECOMMERCE STRATEGY ✳ CONVERSION DESIGN ✳ TECHNICAL SEO ✳ PRODUCT DISCOVERY ✳ CUSTOMER RETENTION ✳ </span>
@@ -149,7 +147,7 @@
       </div>
     </section>
 
-    <!-- FOUNDER BRIDGE (Who we are) -->
+    <!-- 4. FOUNDER BRIDGE -->
     <section class="section-wrap">
       <div class="founder-bridge anim-fade-up">
         <div>
@@ -171,7 +169,7 @@
       </div>
     </section>
 
-    <!-- STATS BAR -->
+    <!-- 5. STATS BAR -->
     <section class="section-wrap">
       <div class="stats-bar anim-fade-up">
         <div><h3>50+</h3><p>Brands Scaled</p></div>
@@ -181,7 +179,16 @@
       </div>
     </section>
 
-    <!-- PROCESS (Strategy First) -->
+    <!-- 6. ORIGINAL INTRO -->
+    <section class="intro section-wrap">
+      <div class="eyebrow anim-fade-up">WHAT WE BELIEVE</div>
+      <div class="intro-content anim-fade-up">
+        <h2>Growth is not a trick.<br>It is a <em>system.</em></h2>
+        <p>A strong store does more than look good. It makes the value clear, removes buying friction, earns trust and gives customers a reason to return. We work across the experience to make those pieces work together.</p>
+      </div>
+    </section>
+
+    <!-- 7. PROCESS -->
     <section class="section-wrap">
       <div class="eyebrow anim-fade-up">STRATEGY FIRST, THEN THE BUILD</div>
       <div class="process-grid anim-fade-up">
@@ -203,21 +210,75 @@
       </div>
     </section>
 
-    <!-- MINI SERVICES GRID -->
+    <!-- 8. ORIGINAL FEATURED STORES -->
+    <section class="featured section-wrap">
+      <div class="section-heading anim-fade-up">
+        <div>
+          <div class="eyebrow">SELECTED STORE EXPERIENCES</div>
+          <h2>Built to make<br><em>an impression.</em></h2>
+        </div>
+        <a class="text-link" href="work.html">View all work ↗</a>
+      </div>
+      
+      <div class="featured-grid expanded-grid anim-fade-up">
+        <a href="work.html" class="feature-large">
+          <img loading="lazy" src="https://res.cloudinary.com/drldven2x/image/upload/v1796740839/coffee-store_ad32ia.webp" alt="Coffee ecommerce store">
+          <div><span>STORE EXPERIENCE / CONCEPT</span><h3>Artisan Coffee</h3></div>
+        </a>
+        <a href="work.html" class="feature-small">
+          <img loading="lazy" src="https://res.cloudinary.com/drldven2x/image/upload/v1796740839/fishing-raft-store_yfu45t.webp" alt="Fishing raft store">
+          <div><span>STORE EXPERIENCE / CONCEPT</span><h3>Fishing Raft</h3></div>
+        </a>
+        <a href="work.html" class="feature-small">
+          <img loading="lazy" src="https://res.cloudinary.com/drldven2x/image/upload/v1796740838/snack-subscription-store_ffql46.webp" alt="Snack subscription ecommerce store">
+          <div><span>STORE EXPERIENCE / CONCEPT</span><h3>Snack Subscription</h3></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 9. MINI SERVICES -->
     <section class="section-wrap">
       <div class="eyebrow anim-fade-up">SHOPIFY, CRO, AND ECOMMERCE GROWTH SERVICES</div>
       <div class="mini-services anim-fade-up">
-        <div class="mini-service-item"><h3>Shopify Store Setup</h3><span>↗</span></div>
-        <div class="mini-service-item"><h3>CRO & Conversion Audits</h3><span>↗</span></div>
-        <div class="mini-service-item"><h3>Shopify Store Redesign</h3><span>↗</span></div>
-        <div class="mini-service-item"><h3>Email & SMS Marketing Setup</h3><span>↗</span></div>
-        <div class="mini-service-item"><h3>Technical SEO & Speed</h3><span>↗</span></div>
-        <div class="mini-service-item"><h3>Paid Media (Meta & TikTok)</h3><span>↗</span></div>
+        <a href="services.html" class="mini-service-item"><h3>Shopify Store Setup</h3><span>↗</span></a>
+        <a href="services.html" class="mini-service-item"><h3>CRO & Conversion Audits</h3><span>↗</span></a>
+        <a href="services.html" class="mini-service-item"><h3>Shopify Store Redesign</h3><span>↗</span></a>
+        <a href="services.html" class="mini-service-item"><h3>Email & SMS Marketing Setup</h3><span>↗</span></a>
+        <a href="services.html" class="mini-service-item"><h3>Technical SEO & Speed</h3><span>↗</span></a>
+        <a href="services.html" class="mini-service-item"><h3>Paid Media (Meta & TikTok)</h3><span>↗</span></a>
       </div>
-      <a class="button button-outline anim-fade-up" href="services.html" style="margin-bottom: 100px;">Explore all 100+ services ↗</a>
+      <a class="button button-outline anim-fade-up" href="services.html" style="margin-bottom: 100px;">Explore all services ↗</a>
     </section>
 
-    <!-- REAL RESULTS (Numbers) -->
+    <!-- 10. ORIGINAL PROOF SECTION -->
+    <section class="proof-section section-wrap">
+      <div class="section-heading anim-fade-up">
+        <div>
+          <div class="eyebrow">THE ENGINE ROOM</div>
+          <h2>Data-backed<br><em>execution.</em></h2>
+        </div>
+      </div>
+      <div class="proof-grid anim-fade-up">
+        <div class="proof-card">
+          <img loading="lazy" src="https://res.cloudinary.com/drldven2x/image/upload/v1793811616/full-technical-seo-overhaul_opjkg2.png" alt="Technical SEO Overhaul">
+          <span>FULL TECHNICAL SEO</span>
+        </div>
+        <div class="proof-card">
+          <img loading="lazy" src="https://res.cloudinary.com/drldven2x/image/upload/v1793811620/facebook-instagram-ads-roas-growth_mjxb4h.png" alt="Facebook Ads ROAS">
+          <span>META ADS ROAS</span>
+        </div>
+        <div class="proof-card">
+          <img loading="lazy" src="https://res.cloudinary.com/drldven2x/image/upload/v1793811617/tiktok-ads-profitable-sales_frcu0o.jpg" alt="TikTok Ads">
+          <span>TIKTOK SALES</span>
+        </div>
+        <div class="proof-card">
+          <img loading="lazy" src="https://res.cloudinary.com/drldven2x/image/upload/v1793811614/core-web-vitals-pagespeed_q8gfsg.png" alt="Core Web Vitals">
+          <span>SPEED & VITALS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. REAL RESULTS -->
     <section class="section-wrap">
       <div class="results-section anim-fade-up">
         <div class="eyebrow">REAL STORES. REAL NUMBERS.</div>
@@ -241,40 +302,40 @@
       </div>
     </section>
 
-    <!-- TESTIMONIALS -->
-    <section class="section-wrap">
-      <div class="eyebrow anim-fade-up">WHAT FOUNDERS SAY</div>
-      <h2 class="anim-fade-up" style="font: 700 clamp(32px, 4vw, 48px) Manrope; margin-bottom: 40px; letter-spacing: -0.03em;">What founders say about working with PRIMAL LUX.</h2>
-      <div class="testimonial-grid anim-fade-up">
-        <div class="testimonial-card">
-          <p>"I worked with PRIMAL LUX for almost two years. They built a store that actually converts. Revenue went from $100k/month to $400k/month in under a year."</p>
-          <div class="testimonial-author">
-            <img src="https://res.cloudinary.com/drldven2x/image/upload/v1788803776/random-person_2_iup0sz.jpg" alt="Client">
-            <div>
-              <h4 style="font-size: 14px; color: var(--ink);">Michael Chen</h4>
-              <p style="font-size: 11px; color: var(--muted);">Founder, Outdoor Brand</p>
-            </div>
-          </div>
+    <!-- 12. ORIGINAL CLIENT SHOWCASE -->
+    <section class="client-showcase section-wrap">
+      <div class="section-heading anim-fade-up">
+        <div>
+          <div class="eyebrow">REAL BRANDS</div>
+          <h2>Sites we've<br><em>engineered.</em></h2>
         </div>
-        <div class="testimonial-card">
-          <p>"They didn't just redesign our store; they rebuilt the entire growth engine. The email flows alone now generate 30% of our monthly revenue. Highly recommend."</p>
-          <div class="testimonial-author">
-            <img src="https://res.cloudinary.com/drldven2x/image/upload/v1788803777/random-person_rxqtdj.jpg" alt="Client">
-            <div>
-              <h4 style="font-size: 14px; color: var(--ink);">Sarah Jenkins</h4>
-              <p style="font-size: 11px; color: var(--muted);">Founder, Skincare Brand</p>
-            </div>
-          </div>
-        </div>
+      </div>
+      <div class="client-grid anim-fade-up">
+        <a href="case-studies.html" class="client-card">
+          <img loading="lazy" src="https://res.cloudinary.com/drldven2x/image/upload/v1793811615/client-site-darn-tough_q2zumc.jpg" alt="Darn Tough Site">
+          <h3>Darn Tough</h3>
+        </a>
+        <a href="case-studies.html" class="client-card">
+          <img loading="lazy" src="https://res.cloudinary.com/drldven2x/image/upload/v1793811611/client-site-retrospec_paxufr.jpg" alt="Retrospec Site">
+          <h3>Retrospec</h3>
+        </a>
+        <a href="case-studies.html" class="client-card">
+          <img loading="lazy" src="https://res.cloudinary.com/drldven2x/image/upload/v1793811613/client-site-music-box-attic_e9dmvf.jpg" alt="Music Box Attic">
+          <h3>Music Box Attic</h3>
+        </a>
+        <a href="case-studies.html" class="client-card">
+          <img loading="lazy" src="https://res.cloudinary.com/drldven2x/image/upload/v1793811618/client-site-childrens-hha_nsy0a2.jpg" alt="Children's HHA">
+          <h3>Children's HHA</h3>
+        </a>
       </div>
     </section>
 
-    <!-- LEAD MAGNET / AUDIT CTA -->
+    <!-- 13. LEAD MAGNET / AUDIT CTA -->
     <section class="section-wrap">
       <div class="lead-magnet anim-fade-up">
         <div>
           <div class="eyebrow">FREE AUDIT</div>
-          <h2 style="font: 700 36px Manrope; letter-spacing: -0.03em; margin-bottom: 20px;">What is your store leaving on the table?</h2>
+          <h2 style="font: 700 36px Manrope; letter-spacing: -0.03em; margin-bottom: 20px; color: var(--ink);">What is your store leaving on the table?</h2>
           <ul style="list-style: none; padding: 0; color: var(--muted); line-height: 2;">
             <li>✓ See exactly where you're losing revenue.</li>
             <li>✓ Get a free 5-minute video audit of your store.</li>
@@ -282,18 +343,38 @@
           </ul>
         </div>
         <div style="background: #111; padding: 30px; border-radius: 8px; border: 1px solid var(--line); text-align: center;">
-          <h3 style="font: 600 20px Manrope; margin-bottom: 10px;">Get a Free Store Audit</h3>
+          <h3 style="font: 600 20px Manrope; margin-bottom: 10px; color: var(--ink);">Get a Free Store Audit</h3>
           <p style="font-size: 12px; color: var(--muted); margin-bottom: 20px;">Enter your email and I'll personally review your store.</p>
           <input type="email" placeholder="you@store.com" style="width: 100%; padding: 12px; margin-bottom: 10px; background: #000; border: 1px solid var(--line); color: #fff;">
-          <button class="button button-lime" style="width: 100%;">Send my audit request</button>
+          <a href="contact.html" class="button button-lime" style="width: 100%; display: block;">Send my audit request</a>
         </div>
       </div>
     </section>
 
-    <!-- TIMELINE -->
+    <!-- 14. ORIGINAL VIDEO SECTION -->
+    <section class="home-video section-wrap">
+      <div class="section-heading anim-fade-up">
+        <div>
+          <div class="eyebrow">IN MOTION</div>
+          <h2>See the work<br><em>come alive.</em></h2>
+        </div>
+        <a class="text-link" href="showreel.html">View showreel ↗</a>
+      </div>
+      
+      <div class="video-grid anim-fade-up">
+        <div class="home-video-frame">
+          <iframe src="https://player.cloudinary.com/embed/?cloud_name=drldven2x&public_id=hero-animation-2026-1200x900_ih44qp" title="Motion showcase" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" playsinline allowfullscreen></iframe>
+        </div>
+        <div class="home-video-frame">
+          <iframe src="https://player.cloudinary.com/embed/?cloud_name=drldven2x&public_id=FIOBOC___Premium_quality_affordable_price._Fioboc_dni6xp" title="Fioboc Showcase" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" playsinline allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15. TIMELINE -->
     <section class="section-wrap">
       <div class="eyebrow anim-fade-up">THE JOURNEY</div>
-      <h2 class="anim-fade-up" style="font: 700 clamp(32px, 4vw, 48px) Manrope; margin-bottom: 40px; letter-spacing: -0.03em;">From one Shopify freelancer to 50+ brands.</h2>
+      <h2 class="anim-fade-up" style="font: 700 clamp(32px, 4vw, 48px) Manrope; margin-bottom: 40px; letter-spacing: -0.03em; color: var(--ink);">From one Shopify freelancer to 50+ brands.</h2>
       <div class="timeline anim-fade-up">
         <div class="timeline-item">
           <div class="timeline-year">2021</div>
@@ -326,10 +407,10 @@
       </div>
     </section>
 
-    <!-- AWARDS -->
+    <!-- 16. AWARDS -->
     <section class="section-wrap">
       <div class="eyebrow anim-fade-up">AWARDS, PRESS, AND RATINGS</div>
-      <h2 class="anim-fade-up" style="font: 700 clamp(32px, 4vw, 48px) Manrope; margin-bottom: 40px; letter-spacing: -0.03em;">Independent recognition for PRIMAL LUX.</h2>
+      <h2 class="anim-fade-up" style="font: 700 clamp(32px, 4vw, 48px) Manrope; margin-bottom: 40px; letter-spacing: -0.03em; color: var(--ink);">Independent recognition for PRIMAL LUX.</h2>
       <div class="awards-grid anim-fade-up">
         <div class="award-card"><h3 style="color: var(--lime); font-size: 24px; margin-bottom: 10px;">5.0★</h3><p style="font-size: 12px; color: var(--muted);">Average Client Rating</p></div>
         <div class="award-card"><h3 style="color: var(--ink); font-size: 18px; margin-bottom: 10px;">Top Rated</h3><p style="font-size: 12px; color: var(--muted);">Shopify Partner</p></div>
@@ -338,10 +419,19 @@
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section class="section-wrap">
+    <!-- 17. ORIGINAL MANIFESTO -->
+    <section class="manifesto">
+      <div class="section-wrap manifesto-inner anim-fade-up">
+        <div class="eyebrow">THE PRIMAL LUX APPROACH</div>
+        <h2>Less guesswork.<br><em>More intention.</em></h2>
+        <a class="button button-outline" href="services.html">Explore what we do ↗</a>
+      </div>
+    </section>
+
+    <!-- 18. FAQ -->
+    <section class="section-wrap" style="padding-top: 100px;">
       <div class="eyebrow anim-fade-up">FREQUENTLY ASKED QUESTIONS</div>
-      <h2 class="anim-fade-up" style="font: 700 clamp(32px, 4vw, 48px) Manrope; margin-bottom: 40px; letter-spacing: -0.03em;">About PRIMAL LUX.</h2>
+      <h2 class="anim-fade-up" style="font: 700 clamp(32px, 4vw, 48px) Manrope; margin-bottom: 40px; letter-spacing: -0.03em; color: var(--ink);">About PRIMAL LUX.</h2>
       <div class="faq-section anim-fade-up">
         <div class="faq-item">
           <h3>Who is behind PRIMAL LUX?</h3>
@@ -362,7 +452,7 @@
       </div>
     </section>
 
-    <!-- FINAL CTA -->
+    <!-- 19. FINAL CTA -->
     <section class="section-wrap">
       <div class="final-cta anim-fade-up">
         <h2>Your store should be<br>your best salesperson.</h2>
